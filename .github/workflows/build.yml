@@ -1,0 +1,65 @@
+name: Build Hugo site
+
+on:
+  push:
+    branches: [ 'master' ]
+  pull_request:
+    branches: [ 'master' ]
+  workflow_dispatch:
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  transform:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Inject slug/short variables
+        uses: rlespinasse/github-slug-action@v4.4.1
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: false
+          fetch-depth: 1
+      - name: Update submodules
+        id: update_submods
+        run: |
+          set -o xtrace
+          git submodule update --init --recursive
+          git submodule update --remote --merge --recursive
+      - name: Setup Hugo
+        id: setup_hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.170.1"
+      - name: Clean build_github directory
+        run: rm -rf build_github
+      - name: Build hugo site pages
+        id: hugo_build
+        run: hugo
+      - name: Deploy
+        id: deploy
+        if: ${{ github.event_name != 'pull_request' && steps.hugo_build.conclusion == 'success' }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build_github
+          publish_branch: gh-pages
+          force_orphan: true
+      - name: Trigger indexing
+        if: ${{ steps.deploy.conclusion == 'success' }}
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'index_pages.yml',
+              ref: 'master',
+            })

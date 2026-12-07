@@ -60,7 +60,9 @@ def clean_plain(text: str) -> str:
 
 
 def html_to_plain(html_str: str) -> str:
-  soup = BeautifulSoup(html_str, "html.parser")
+  # Strip Surya 2.5 special layout/bbox tokens like <|Text|><|38|><|57|><|933|><|118|>
+  cleaned_html = re.sub(r"<\|[^|>]*\|>", "\n", html_str)
+  soup = BeautifulSoup(cleaned_html, "html.parser")
   blocks = soup.find_all("div")
   if blocks:
     lines = [b.get_text(" ", strip=True) for b in blocks if b.get_text(" ", strip=True)]

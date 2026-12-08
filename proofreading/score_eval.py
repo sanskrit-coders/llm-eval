@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from doc_curation.md.content_processor.ocr_helper import validate_proofread_markdown
+from md_curation.content_processor.ocr_helper import validate_proofread_markdown
 
 ROOT = Path(__file__).resolve().parent
 OUT_DIR = ROOT / "outputs"

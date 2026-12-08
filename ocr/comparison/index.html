@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>Sanskrit-coders LLM Eval  | Vision OCR model comparison</title>
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="generator" content="Hugo 0.170.1">
+    
+    
+      <META NAME="ROBOTS" CONTENT="INDEX, FOLLOW">
+    
+
+    <link href="/llm-eval/ocr/comparison/" rel="alternate" type="application/rss+xml" title="Sanskrit-coders LLM Eval" />
+    <link href="/llm-eval/ocr/comparison/" rel="feed" type="application/rss+xml" title="Sanskrit-coders LLM Eval" />
+
+    <meta property="og:url" content="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/">
+	<meta property="og:site_name" content="Sanskrit-coders LLM Eval">
+	<meta property="og:title" content="Vision OCR model comparison">
+	<meta property="og:description" content="Benchmarks for Sanskrit, Vedic-accented, mixed English&#43;Indic, Tamil, Kannada, old Telugu (curled nakāra-pollu), and Kane History of Dharmaśāstra scans, measured head-to-head on 15 hard pages (test data below). Use this page to choose a model; for how to run each one (Kaggle kernels, datalab_ocr, Drive OCR, Gemini paragraph repair) see the text-extraction-ocr skill: SKILL.md.
+CER = character error rate after Unicode/whitespace normalisation (lower is better). IAST / Svara / Pollu = % of Roman-IAST diacritics / Vedic accent marks / archaic Telugu&#43;Kannada curled nakāra-pollu (౯/೯-like న్/ನ್, e.g. అథచాస్యాదర్శాన్, ಮಹಾವಿದ್ವಾನ್) preserved. Script columns: Pure Deva (pure Devanāgarī &#43; Hindi), Mixed (English &#43; IAST &#43; inline Devanāgarī), Inline Deva (Devanāgarī inside English prose), Tamil, Kannada (3 pp), Telugu (2 pp), Kane (3 hard History of Dharmaśāstra pages). s/pg = wall-clock seconds per page (T4 GPU for open weights, API latency for paid). Numbers are our own measurements unless marked vendor / Sarvam; - means the model has not been run on that subset yet. Rows are ordered by usefulness (open weights) and by All9 CER (paid, where the grid’s row numbers are the ranks). Open-weights &amp; self-hosted Includes the Google Drive OCR baseline (15/15 pages) and our full 15-page Kaggle 2×T4 run (indic_ocr_eval_open.jsonl) across krutrim-ai-labs/Chitrapathak-2, datalab-to/surya-ocr-2.5, buddhist-nlp/mitra-sanskrit-ocr (max_new_tokens=3072), and zai-org/GLM-OCR (alongside the 7-page hf_eval and qwen3vl_eval baselines).">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="ocr">
+
+	<meta itemprop="name" content="Vision OCR model comparison">
+	<meta itemprop="description" content="Benchmarks for Sanskrit, Vedic-accented, mixed English&#43;Indic, Tamil, Kannada, old Telugu (curled nakāra-pollu), and Kane History of Dharmaśāstra scans, measured head-to-head on 15 hard pages (test data below). Use this page to choose a model; for how to run each one (Kaggle kernels, datalab_ocr, Drive OCR, Gemini paragraph repair) see the text-extraction-ocr skill: SKILL.md.
+CER = character error rate after Unicode/whitespace normalisation (lower is better). IAST / Svara / Pollu = % of Roman-IAST diacritics / Vedic accent marks / archaic Telugu&#43;Kannada curled nakāra-pollu (౯/೯-like న్/ನ್, e.g. అథచాస్యాదర్శాన్, ಮಹಾವಿದ್ವಾನ್) preserved. Script columns: Pure Deva (pure Devanāgarī &#43; Hindi), Mixed (English &#43; IAST &#43; inline Devanāgarī), Inline Deva (Devanāgarī inside English prose), Tamil, Kannada (3 pp), Telugu (2 pp), Kane (3 hard History of Dharmaśāstra pages). s/pg = wall-clock seconds per page (T4 GPU for open weights, API latency for paid). Numbers are our own measurements unless marked vendor / Sarvam; - means the model has not been run on that subset yet. Rows are ordered by usefulness (open weights) and by All9 CER (paid, where the grid’s row numbers are the ranks). Open-weights &amp; self-hosted Includes the Google Drive OCR baseline (15/15 pages) and our full 15-page Kaggle 2×T4 run (indic_ocr_eval_open.jsonl) across krutrim-ai-labs/Chitrapathak-2, datalab-to/surya-ocr-2.5, buddhist-nlp/mitra-sanskrit-ocr (max_new_tokens=3072), and zai-org/GLM-OCR (alongside the 7-page hf_eval and qwen3vl_eval baselines).">
+	<meta itemprop="wordCount" content="1246">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Vision OCR model comparison">
+	<meta name="twitter:description" content="Benchmarks for Sanskrit, Vedic-accented, mixed English&#43;Indic, Tamil, Kannada, old Telugu (curled nakāra-pollu), and Kane History of Dharmaśāstra scans, measured head-to-head on 15 hard pages (test data below). Use this page to choose a model; for how to run each one (Kaggle kernels, datalab_ocr, Drive OCR, Gemini paragraph repair) see the text-extraction-ocr skill: SKILL.md.
+CER = character error rate after Unicode/whitespace normalisation (lower is better). IAST / Svara / Pollu = % of Roman-IAST diacritics / Vedic accent marks / archaic Telugu&#43;Kannada curled nakāra-pollu (౯/೯-like న్/ನ್, e.g. అథచాస్యాదర్శాన్, ಮಹಾವಿದ್ವಾನ್) preserved. Script columns: Pure Deva (pure Devanāgarī &#43; Hindi), Mixed (English &#43; IAST &#43; inline Devanāgarī), Inline Deva (Devanāgarī inside English prose), Tamil, Kannada (3 pp), Telugu (2 pp), Kane (3 hard History of Dharmaśāstra pages). s/pg = wall-clock seconds per page (T4 GPU for open weights, API latency for paid). Numbers are our own measurements unless marked vendor / Sarvam; - means the model has not been run on that subset yet. Rows are ordered by usefulness (open weights) and by All9 CER (paid, where the grid’s row numbers are the ranks). Open-weights &amp; self-hosted Includes the Google Drive OCR baseline (15/15 pages) and our full 15-page Kaggle 2×T4 run (indic_ocr_eval_open.jsonl) across krutrim-ai-labs/Chitrapathak-2, datalab-to/surya-ocr-2.5, buddhist-nlp/mitra-sanskrit-ocr (max_new_tokens=3072), and zai-org/GLM-OCR (alongside the 7-page hf_eval and qwen3vl_eval baselines).">
+<script type="text/javascript">
+    
+    let baseURL = "https:\/\/sanskrit-coders.github.io\/llm-eval\/";
+    let basePath = "/" + baseURL.split("/").slice(3).join("/");
+    let siteParams = JSON.parse("{\u0022build_img\u0022:\u0022https:\/\/github.com\/sanskrit-coders\/llm-eval\/actions\/workflows\/build.yml\/badge.svg\u0022,\u0022build_url\u0022:\u0022https:\/\/github.com\/sanskrit-coders\/llm-eval\/actions\/workflows\/build.yml\u0022,\u0022contactlink\u0022:\u0022https:\/\/github.com\/sanskrit-coders\/llm-eval\/issues\/new\u0022,\u0022env\u0022:\u0022production\u0022,\u0022githubeditmepathbase\u0022:\u0022https:\/\/github.com\/sanskrit-coders\/llm-eval\/edit\/master\/content\/\u0022}");
+    let pageDefaultsList = JSON.parse("[{\u0022scope\u0022:{\u0022pathPrefix\u0022:\u0022\u0022},\u0022values\u0022:{\u0022comments\u0022:true,\u0022layout\u0022:\u0022page\u0022,\u0022search\u0022:true,\u0022sidebar\u0022:\u0022home_sidebar\u0022}}]");
+    let sidebarsData = JSON.parse("{\u0022home_sidebar\u0022:{\u0022contents\u0022:[{\u0022url\u0022:\u0022recdir:\/\/\u0022},{\u0022title\u0022:\u0022GitHub repo\u0022,\u0022url\u0022:\u0022https:\/\/github.com\/sanskrit-coders\/llm-eval\u0022}],\u0022title\u0022:\u0022Benchmarks\u0022}}");
+    let siteBuildTs = "1796699458";
+    
+    var pageRelUrlTree = {};
+    
+    var __sdIndexPromise = (function () {
+        if (typeof location !== "undefined" && location.protocol === "file:") return null;
+        var normBase = baseURL.endsWith("/") ? baseURL : (baseURL + "/");
+        var idxUrl = normBase + "index.json?v=" + siteBuildTs;
+        if (typeof caches !== "undefined" && typeof fetch !== "undefined") {
+            return caches.open("sd-theme-index-v1").then(function (cache) {
+                return cache.match(idxUrl).then(function (cached) {
+                    if (cached) return cached.json();
+                    return fetch(idxUrl).then(function (resp) {
+                        if (!resp.ok) throw new Error("Network response was not ok");
+                        var clone = resp.clone();
+                        cache.keys().then(function (keys) {
+                            var prefix = normBase + "index.json";
+                            keys.forEach(function (k) {
+                                if (k.url.indexOf(prefix) === 0 && k.url !== idxUrl) cache.delete(k);
+                            });
+                        }).catch(function () {});
+                        cache.put(idxUrl, clone).catch(function () {});
+                        return resp.json();
+                    });
+                });
+            }).catch(function () {
+                return fetch(idxUrl).then(function (r) {
+                    if (!r.ok) throw new Error("Network response was not ok");
+                    return r.json();
+                });
+            });
+        }
+        if (typeof fetch !== "undefined") {
+            return fetch(idxUrl).then(function (r) {
+                if (!r.ok) throw new Error("Network response was not ok");
+                return r.json();
+            });
+        }
+        return null;
+    })();
+</script>
+    
+    <script type="text/javascript">
+  let pageVars = {};
+  pageVars.pageUrlMinusBasePath = ("\/llm-eval\/ocr\/comparison\/".replace(basePath, "/")).replace(/\/+/g, "/");
+  pageVars.pageParams = JSON.parse("{\u0022draft\u0022:false,\u0022iscjklanguage\u0022:false,\u0022logicalName\u0022:\u0022comparison.md\u0022,\u0022title\u0022:\u0022Vision OCR model comparison\u0022}");
+  pageVars.pageSource = "ocr\/comparison.md";
+  console.log(pageVars.pageSource);
+  var pageDefaults = {};
+  for (let possiblePageDefaults of pageDefaultsList) {
+    if (pageVars.pageSource.startsWith(possiblePageDefaults.scope.pathPrefix)) {
+      pageDefaults = possiblePageDefaults.values;
+    }
+  }
+    
+</script>
+
+    
+    
+    
+    
+    <script defer src="/llm-eval/webpack_dist/uiLib-bundle.js"></script>
+
+
+
+
+
+
+
+    <link rel="stylesheet" href="/llm-eval/webpack_dist/uiLib.css">
+<link rel="stylesheet" href="/llm-eval/css/uiLibPrint.css" media="print" >
+<link rel="stylesheet" href="/llm-eval/css/fonts.css" >
+<link rel="stylesheet" href="/llm-eval/css/@fortawesome/fontawesome-free/css/solid.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/llm-eval/css/@fortawesome/fontawesome-free/css/fontawesome.min.css" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="/llm-eval/css/@fortawesome/fontawesome-free/css/solid.min.css">
+  <link rel="stylesheet" href="/llm-eval/css/@fortawesome/fontawesome-free/css/fontawesome.min.css">
+</noscript>
+
+<link rel="alternate" hreflang="sa-Deva" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/" />
+<link rel="alternate" hreflang="sa-Deva" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=devanagari" />
+
+<link rel="alternate" hreflang="sa-Knda" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=kannada" />
+<link rel="alternate" hreflang="sa-Mlym" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=malayalam" />
+<link rel="alternate" hreflang="sa-Telu" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=telugu" />
+<link rel="alternate" hreflang="sa-Taml-t-sa-Taml-m0-superscript" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=tamil_superscripted" />
+<link rel="alternate" hreflang="sa-Taml" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=tamil" />
+<link rel="alternate" hreflang="sa-Gran" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=grantha" />
+
+<link rel="alternate" hreflang="sa-Gujr" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=gujarati" />
+<link rel="alternate" hreflang="sa-Guru" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=gurmukhi" />
+<link rel="alternate" hreflang="sa-Shar" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=sharada" />
+<link rel="alternate" hreflang="sa-Dogr" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=dogra" />
+<link rel="alternate" hreflang="sa-Phag" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=phags_pa" />
+<link rel="alternate" hreflang="sa-Tibt" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=tibetan" />
+<link rel="alternate" hreflang="sa-Sidd" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=siddham" />
+<link rel="alternate" hreflang="sa-Newa" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=newa" />
+<link rel="alternate" hreflang="sa-Modi" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=modi" />
+<link rel="alternate" hreflang="sa-Tirh" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=tirhuta_maithili" />
+<link rel="alternate" hreflang="sa-Gong" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=gondi_gujala" />
+<link rel="alternate" hreflang="sa-Gonm" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=gondi_masaram" />
+
+
+<link rel="alternate" hreflang="sa-Orya" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=oriya" />
+<link rel="alternate" hreflang="sa-Beng-t-sa-Beng-m0-assamese" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=assamese" />
+<link rel="alternate" hreflang="sa-Beng" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=bengali" />
+<link rel="alternate" hreflang="sa-Mtei" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=manipuri" />
+<link rel="alternate" hreflang="sa-Sinh" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=sinhala" />
+<link rel="alternate" hreflang="sa-Limb" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=limbu" />
+<link rel="alternate" hreflang="sa-Lepc" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=lepcha" />
+
+
+<link rel="alternate" hreflang="sa-Cyrl" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=cyrillic" />
+<link rel="alternate" hreflang="sa-Latn-t-sa-Zyyy-m0-iso" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=iso" />
+<link rel="alternate" hreflang="sa-Latn-t-sa-Zyyy-m0-iast" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=iast" />
+<link rel="alternate" hreflang="sa-Aran" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=urdu" />
+<link rel="alternate" hreflang="sa-Avst" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=avestan" />
+
+<link rel="alternate" hreflang="sa-Brah" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=brahmi" />
+<link rel="alternate" hreflang="sa-Khar" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=kharoshthi" />
+<link rel="alternate" hreflang="sa-Zanb" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=zanbazar_square" />
+<link rel="alternate" hreflang="sa-Bhks" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=bhaiksuki" />
+
+<link rel="alternate" hreflang="sa-Bali" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=balinese" />
+<link rel="alternate" hreflang="sa-Java" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=javanese" />
+<link rel="alternate" hreflang="sa-Laoo" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=lao" />
+<link rel="alternate" hreflang="sa-Laoo-t-sa-Laoo-m0-Laopali" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=lao_pali" />
+<link rel="alternate" hreflang="sa-Mymr" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=burmese" />
+<link rel="alternate" hreflang="sa-Mymr-t-sa-Mymr-m0-Mon" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=mon" />
+<link rel="alternate" hreflang="sa-Cham" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=cham" />
+<link rel="alternate" hreflang="sa-Khmr" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=khmer" />
+<link rel="alternate" hreflang="sa-Thai" href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/?transliteration_target=thai" />
+
+  </head>
+
+  <body class="ma0 bg-near-white">
+    
+
+    
+<header class="p-1 bg-yellow noPrint">
+    <nav role="navigation" class="col">
+      <div id="div_top_bar" class="row">
+        <div class="col-md-3 justify-content-start">
+          <a  href="/" class="btn col border">
+            <i class="fas fa-gopuram ">Sanskrit-coders LLM Eval <br/> Vision OCR model comparison</i>
+          </a>
+        </div>
+        <div id="div_top_bar_right" class="col-md-auto d-flex justify-content-center">
+          <button class="btn btn-light"  href="#transliterationDropdown" data-toggle="collapse">
+            ✍
+          </button>
+          <select id="transliterationDropdown" size="1" class="collapse" onchange="module_uiLib.default.content.updateTransliteration()">
+            <optgroup label="🌍">
+              <option value="iso">āISO</option>
+              <option value="iso_vedic">āi-āu</option>
+              <option value="cyrillic">пу</option>
+              <option value="urdu">نس</option>
+              <option value="??">🌍??</option>
+            </optgroup>
+            <optgroup label="🛕🧭S">
+              <option value="kannada">ಅ</option>
+              <option value="malayalam">അ</option>
+              <option value="telugu">క</option>
+              <option value="tamil_superscripted">க²</option>
+              <option value="tamil_extended">க</option>
+              <option value="grantha">𑌅</option>
+            </optgroup>
+            <optgroup label="🛕🧭N">
+              <option value="devanagari" selected="">स</option>
+              <option value="gujarati">અ</option>
+              <option value="gurmukhi">ਅ</option>
+            </optgroup>
+            <optgroup label="🛕🧭E">
+              <option value="oriya">ଅ</option>
+              <option value="assamese">অস</option>
+              <option value="bengali">অ</option>
+            </optgroup>
+            <optgroup label="🛕🏺📜">
+              <option value="sharada">𑆑𑇀𑆰</option>
+              <option value="brahmi">𑀅</option>
+            </optgroup>
+            <optgroup label="🛕🌋">
+              <option value="balinese">ᬩᬮᬶ</option>
+            </optgroup>
+          </select>
+          <div>
+          <button class="btn btn-outline-secondary btn-sm"  href="#transliterationDropdownAlt" data-toggle="collapse">
+          (✍)
+          </button>
+          <select id="transliterationDropdownAlt" size="1"  style="font-size:12px" class="bg-light-yellow collapse" onchange="module_uiLib.default.content.updateTransliteration()">
+            <optgroup label="🌍">
+              <option value="iso">āISO</option>
+              <option value="iso_vedic">āi-āu</option>
+              <option value="cyrillic">пу</option>
+              <option value="urdu">نس</option>
+              <option value="??">🌍??</option>
+            </optgroup>
+            <optgroup label="🛕🧭S">
+              <option value="kannada">ಅ</option>
+              <option value="malayalam">അ</option>
+              <option value="telugu">క</option>
+              <option value="tamil_superscripted">க²</option>
+              <option value="tamil_extended">க</option>
+              <option value="grantha">𑌅</option>
+            </optgroup>
+            <optgroup label="🛕🧭N">
+              <option value="devanagari" selected="">स</option>
+              <option value="gujarati">અ</option>
+              <option value="gurmukhi">ਅ</option>
+            </optgroup>
+            <optgroup label="🛕🧭E">
+              <option value="oriya">ଅ</option>
+              <option value="assamese">অস</option>
+              <option value="bengali">অ</option>
+            </optgroup>
+            <optgroup label="🛕🏺📜">
+              <option value="sharada">𑆑𑇀𑆰</option>
+              <option value="brahmi">𑀅</option>
+            </optgroup>
+            <optgroup label="🛕🌋">
+              <option value="balinese">ᬩᬮᬶ</option>
+            </optgroup>
+          </select>
+          </div>
+          <div class="row col d-flex  dropdown">
+            <button class="btn btn-secondary-outline btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              A±
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            <a class="btn btn-secondary btn-sm" onclick="module_uiLib.changeTextSize(2)">A+</a>
+            <a class="btn btn-secondary btn-sm" onclick="module_uiLib.changeTextSize(-2)">A-</a>
+            </div>
+          </div>
+          <button class="btn btn-light btn-sm"  href="#commentStyleDropdown" data-toggle="collapse">
+            🗨
+          </button>
+          <select id="commentStyleDropdown" class="collapse" size="1" onchange="module_uiLib.default.content.updateCommentStyleFromDropdown()">
+            <option value="on">✔</option>
+            <option value="hidden">✗</option>
+          </select>
+          <div><a id="expandAllButton" class="btn btn-secondary" onclick="module_uiLib.default.query.setParamsAndGo({'expandDetails': '.*'})">↕️️</a></div>
+          <div id="printStyleDiv" class="row col d-flex  dropdown">
+          <button class="btn btn-light btn-sm dropdown-toggle"  href="#printStyleDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          🖨
+          </button>
+            <div class="dropdown-menu col" aria-labelledby="printStyleDropdown">
+              <div class="row justify-content-center">
+                <p>Cols:</p>
+                <input type="number" min="1" max="10" value="2" step="1" id="tbColumns" style="width: 3ch;"  accesskey="c"/>
+              </div>
+              <div class="row justify-content-center">
+                <p>A±:</p> <input type="text" id="tbBodyFontSize" value="0.4cm" style="width: 6ch;"  accesskey="f"></input>
+              </div>
+              <div class="row justify-content-center">
+                <p>Incl:</p> <input checked type="checkbox" id="tbIncludeStyle" value="on"></input>
+                <button id="btnPrintStyle" onclick="module_uiLib.default.content.updatePrintStyle()">🖨
+                </button>
+              </div>
+            </div>
+        </div>
+        </div>
+        <div id="audioDiv" class="row col d-flex  dropdown">
+          <button class="btn btn-secondary-outline btn-sm dropdown-toggle" type="button" id="audioDropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            🎧
+          </button>
+          <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <a id="speakerButton" class="btn btn-outline-secondary btn-sm" onclick="module_uiLib.default.content.handleSpeakToggle()">⏯</a>
+          <button id="speakerPauseButton" class="btn btn-outline-secondary btn-sm" onclick="module_uiLib.default.content.handlePauseToggle()">⏸</button>
+            <div id="audioOptionsDiv" class="row justify-content-center" >
+              <div>
+                <p class="lead">Vol</p>
+                <input type="range" min="0" max="1" value="1" step="0.1" id="volume" />
+                <span id="volume-label" class="ms-2">1</span>
+              </div>
+              <div class="mx-5">
+                <p class="lead">Rate</p>
+                <input type="range" min="0.1" max="10" value="1" id="rate" step="0.1" />
+                <span id="rate-label" class="ms-2">1</span>
+              </div>
+              <div>
+                <p class="lead">Pitch</p>
+                <input type="range" min="0" max="2" value="1" step="0.1" id="pitch" />
+                <span id="pitch-label" class="ms-2">1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="https://sanskrit-coders.github.io/llm-eval/search"  class="btn btn-light btn-sm">🥽🔦</a>
+        <div class="row col  d-flex justify-content-center">
+          <div><a id="previousPage" href="" class="btn btn-secondary">###<i class="fas fa-caret-left"></i></a></div>
+          <div ><a id="nextPage" href="" class="btn btn-secondary"><i class="fas fa-caret-right"></i> ### </a></div>
+        </div>
+        <ul id="top-bar-right-custom" class="list-group list-group-horizontal">
+        </ul>
+      </div>
+    </nav>
+</header>
+
+    
+    <div class="row" name="contentRow">
+      
+      <aside class="col-md-3 card border noPrint " id="sidebar">
+          <div id="fastSearch">
+              <datalist id="pageDataList"></datalist>
+              <input id="searchInput" placeholder="शीर्षिकान्विष्यताम्" list="pageDataList" onchange="module_uiLib.default.navigation.pageLoader()">
+          </div>
+          <details open  class="bg-light-gray" >
+              <summary id="sidebarToggleLink" onclick="module_uiLib.default.navigation.sidebarToggleHandler()">
+            Menu
+              </summary>
+              <ul id="sidebarBody" class="list pl2 p-0 bg-yellow">
+              </ul>
+          </details>
+      </aside>
+      <main class="col p-3" role="main" data-pagefind-body>
+        
+<header class='border d-flex justify-content-between'>
+    <h1 id="Vision OCR model comparison">Vision OCR model comparison</h1>
+    
+    <a id="editLink" class="btn btn-primary noPrint"  href="https://github.com/sanskrit-coders/llm-eval/edit/master/content/ocr/comparison.md"><i class="fas fa-edit"></i></a>
+    
+</header>
+<article>
+  <aside id="toc_card" class="card border noPrint ">
+    <details id="toc_header">
+        <summary>What's in this page?</summary>
+      <div id="toc_body" class="p-0">
+        
+        <ul id="toc_ul" class="list p-0">
+        </ul>
+      </div>
+    </details>
+    <div id="progressBarDiv" class="row d-flex justify-content-center">
+      🐎💪<progress id="progressLoading" value="0" max="100"> 32% </progress>
+    </div>
+  </aside>
+  <div id="post_content">
+  <p>Benchmarks for <strong>Sanskrit, Vedic-accented, mixed English+Indic, Tamil, Kannada, old Telugu (curled nakāra-pollu), and Kane <em>History of Dharmaśāstra</em></strong> scans, measured head-to-head on <strong>15 hard pages</strong> (test data below). Use this page to <em>choose</em> a model; for <em>how to run</em> each one (Kaggle kernels, <code>datalab_ocr</code>, Drive OCR, Gemini paragraph repair) see the <code>text-extraction-ocr</code> skill: <a href="https://github.com/sanskrit-coders/doc_curation/blob/master/doc_curation/llm/configurer/data/opencode/skills/text-extraction-ocr/SKILL.md">SKILL.md</a>.</p>
+<ul>
+<li><strong>CER</strong> = character error rate after Unicode/whitespace normalisation (lower is better).</li>
+<li><strong>IAST</strong> / <strong>Svara</strong> / <strong>Pollu</strong> = % of Roman-IAST diacritics / Vedic accent marks / archaic Telugu+Kannada curled nakāra-pollu (<code>౯</code>/<code>೯</code>-like <code>న్</code>/<code>ನ್</code>, e.g. <code>అథచాస్యాదర్శాన్</code>, <code>ಮಹಾವಿದ್ವಾನ್</code>) preserved.</li>
+<li>Script columns: <strong>Pure Deva</strong> (pure Devanāgarī + Hindi), <strong>Mixed</strong> (English + IAST + inline Devanāgarī), <strong>Inline Deva</strong> (Devanāgarī inside English prose), <strong>Tamil</strong>, <strong>Kannada</strong> (3 pp), <strong>Telugu</strong> (2 pp), <strong>Kane</strong> (3 hard <em>History of Dharmaśāstra</em> pages).</li>
+<li><strong><code>s/pg</code></strong> = wall-clock seconds per page (<code>T4</code> GPU for open weights, API latency for paid).</li>
+<li>Numbers are our own measurements unless marked <em>vendor</em> / <em>Sarvam</em>; <code>-</code> means the model has not been run on that subset yet.</li>
+<li>Rows are ordered by usefulness (open weights) and by <code>All9</code> CER (paid, where the grid&rsquo;s row numbers are the ranks).</li>
+</ul>
+<h2 id="open-weights--self-hosted">Open-weights &amp; self-hosted</h2>
+<p>Includes the Google Drive OCR baseline (<code>15/15</code> pages) and our full <strong>15-page Kaggle <code>2×T4</code> run</strong> (<code>indic_ocr_eval_open.jsonl</code>) across <code>krutrim-ai-labs/Chitrapathak-2</code>, <code>datalab-to/surya-ocr-2.5</code>, <code>buddhist-nlp/mitra-sanskrit-ocr</code> (<code>max_new_tokens=3072</code>), and <code>zai-org/GLM-OCR</code> (alongside the 7-page <code>hf_eval</code> and <code>qwen3vl_eval</code> baselines).</p>
+<div class="spreadsheet" src="../open-weight-models.toml" fullHeightWithRowsPerScreen=9> </div>
+<ul>
+<li><strong><code>krutrim-ai-labs/Chitrapathak-2</code></strong> (<code>3B</code>, Qwen2.5-VL Indic SFT) is the <strong>#1 measured open-weights OCR model across every single script</strong> (<code>3.62%</code> All15, <code>2.67%</code> All7, <code>2.77%</code> All9, <code>0</code> loops, <code>109 s/pg</code> on T4): <code>2.34%</code> pure Devanāgarī, <code>2.17%</code> inline Devanāgarī, <code>2.86%</code> Tamil (beating even <code>tadeva-maNipravALa-ocr</code> on <code>sub_p087</code>), <code>2.96%</code> Kannada (3 pp), <code>7.94%</code> Telugu (2 pp), and <code>3.64%</code> Kane (all 3 pp incl. 2-col index <code>p1312</code> at <code>4.35%</code>, zero copyright blocks). Research-only license (Qwen2.5-VL); still drops svaras (<code>0%</code>) and misreads archaic Telugu <code>౯</code> nakāra-pollu (<code>అథచాస్యాదర్భాక్</code>).</li>
+<li><strong><code>datalab-to/surya-ocr-2.5</code></strong> (<code>0.7B</code>, OpenRAIL-M) leads open-weights on <strong>pure Devanāgarī (<code>2.09%</code>)</strong> and clean Kannada (<code>2.04%</code> on <code>kn_hamsa_p030</code>), beating Drive OCR overall (<code>8.29%</code> vs <code>9.38%</code> All15, <code>0</code> loops) — <strong>note</strong> it emits <code>&lt;|BlockLabel|&gt;&lt;|x0|&gt;&lt;|y0|&gt;&lt;|x1|&gt;&lt;|y1|&gt;</code> special tokens that must be stripped before plain-text scoring, and it <strong>regresses badly on inline Tamil (<code>100%</code> Tamil — turns Tamil lines on <code>sub_p087</code> into Devanāgarī gibberish)</strong>; prefer <strong><code>surya-ocr-2</code></strong> (<code>3.44%</code> All7, <code>8.57%</code> Tamil) or <strong><code>Chitrapathak-2</code></strong> (<code>2.86%</code> Tamil) for Tamil/Maṇipravāḷa.</li>
+<li><strong><code>buddhist-nlp/mitra-sanskrit-ocr</code></strong> (<code>0.7B</code>, <code>max_new_tokens=3072</code>) achieved the <strong>best single-page pure Devanāgarī (<code>1.51%</code> on <code>charu_p011_pas</code>) and best open-weights <code>kn_hamsa_p030</code> (<code>1.24%</code>)</strong>, plus strong <code>sub_p082</code> (<code>1.71%</code>), <code>sub_p086</code> (<code>2.29%</code>), and <code>kane_v4_p058</code> (<code>3.03%</code>) — <strong>but still enters a repeat loop on <code>sub_p088_vedic</code> (<code>129.8%</code>) and truncates 2-col <code>kane_v2p2_p1312</code> (<code>51.2%</code>)</strong>, dragging All15 to <code>19.06%</code>. Best restricted to clean pure Sanskrit/IAST pages with loop guards.</li>
+<li><strong><code>datalab-to/chandra-ocr-2</code></strong> (<code>5.3B</code>) remains #1 open-weights for <strong>Roman IAST (<code>85%</code> recall)</strong> + Devanāgarī + layout — needs <code>chandra-ocr</code>/<code>vllm</code> or bbox dedup to avoid wrap-around duplication.</li>
+<li><strong><code>tadeva-maNipravALa-ocr</code></strong> (CPU, <code>~5 s/page</code>) remains the best zero-GPU bulk pipeline for intra-word Devanāgarī↔Tamil Maṇipravāḷa (<code>0.37%</code> on Maṇipravāḷa corpus, <code>7.62%</code> on <code>sub_p087</code>).</li>
+<li><strong><code>Qwen3-VL</code></strong> is for English + IAST diacritics (<code>82–92%</code> recall) and footnote/layout QA — never quantize below <code>Q4_K_M</code> on Indic scans.</li>
+<li><strong>No open-weights model preserves Vedic svaras</strong> (<code>0%</code> everywhere). For printed udātta/svarita bars use <code>doc_curation.pdf.ocr.vedic_accent_cv</code>.</li>
+<li><strong>Google Drive OCR</strong> at <code>2.9–7.7 s/page</code> (<code>9.38%</code> across all 15 pp) and zero GPU quota remains the default first pass — note that on old Telugu/Kannada print it achieves only <strong><code>46%</code> nakāra-pollu recall</strong> (<code>అథచాస్యాద రాక్</code> for <code>అథచాస్యాదర్శాన్</code>; <code>Louie was.</code> for <code>ವೆಂಬುದೇ ಭಾವನೆ.</code>).</li>
+<li><strong>Avoid <code>PaddleOCR-VL-1.5</code> (<code>52.84%</code>) and <code>zai-org/GLM-OCR</code> (<code>79.48%</code>, 8 loops)</strong> on Indic scripts — <code>GLM-OCR</code> emits Malayalam (<code>അല്ലെങ്കിൽ</code>) loops on Telugu and Devanāgarī (<code>स्तान्तर</code>) loops on Kannada (only usable on English/IAST pages like <code>kane_v2p2_p1312</code> at <code>2.98%</code>).</li>
+</ul>
+<h2 id="paid--token-limited-vision-models">Paid / token-limited vision models</h2>
+<p>Gemini 4 (Neon / Hydrogen / Carbon), Claude Opus &amp; Sonnet 5.5, and Muse. The primary recommended tiers (<code>gemini-4-hydrogen-medium</code>, <code>gemini-4-neon-low</code>, <code>claude-opus-5-5-low</code>) are now scored across <strong>all 15 pages</strong>. Use these for <strong>targeted hard pages, old Telugu/Kannada nakāra-pollu, Vedic-accented scans, or paragraph-level repair</strong> (<code>doc_curation.pdf.ocr.gemini_repair</code>) rather than burning quota on bulk 500-page books.</p>
+<div class="spreadsheet" src="../paid-vision-models.toml" fullHeightWithRowsPerScreen=9> </div>
+<ul>
+<li><strong>Default: <code>gemini-4-hydrogen-medium</code></strong> — best quality/speed/cost trade-off (<code>1.24%</code> All9, <code>0.20%</code> inline Devanāgarī, <code>1.20%</code> Kannada, <code>1.53%</code> Telugu, <strong><code>100%</code> IAST, svara, &amp; old nakāra-pollu</strong>, <code>0.44%</code> on Kane prose+footnotes) at half Neon&rsquo;s list price.</li>
+<li><strong>Copyright-filter caveat on Kane indexes:</strong> <strong>Both Gemini 4 Hydrogen and Gemini 4 Neon refuse <code>kane_v2p2_p1312.png</code></strong> with a copyright safety block (<em>History of Dharmaśāstra</em>), whereas <strong><code>claude-opus-5-5-low</code> transcribes all 3 Kane pages cleanly (<code>1.35%</code> Kane CER, <code>0.47%</code> on <code>p1312</code>, <code>1.78%</code> across all 15 pp)</strong>!</li>
+<li><strong>Telugu vs Claude:</strong> On old Telugu scans (<code>te_pkp_p003</code>, <code>te_champu_p042</code>), Gemini 4 Hydrogen (<code>1.53%</code>, <code>100%</code> pollu) beats Claude Opus 5.5 (<code>4.56%</code>, <code>96%</code> pollu, misreads like <code>డెఙ్కణీ</code> → <code>డెబ్బణీ</code>).</li>
+<li><strong>Fastest ~1% tier: <code>gemini-4-neon-low</code></strong> (<code>13–21 s/pg</code>, <code>1.81%</code> Telugu, <code>1.93%</code> Kannada); use <code>hydrogen-low</code> (<code>8.7 s/pg</code>) when Tamil/Kannada matter more than pure Devanāgarī.</li>
+<li><strong>Highest accuracy on 9 pp: <code>gemini-4-neon-high</code></strong> (<code>0.78%</code> All9) at <code>147 s/pg</code> — reserve for the hardest critical pages.</li>
+<li><strong>Never use Sonnet 5.5 on Vedic-accented scans</strong> (<code>0%</code> svara at <code>#medium</code>/<code>#high</code>, <code>52%</code> at <code>#low</code>).</li>
+<li><strong>Muse</strong> matches Gemini on clean non-Vedic pages but drops all svaras and hits <code>429</code> after ~5 dense pages in a 5-hour window.</li>
+</ul>
+<h2 id="test-data--the-15-benchmark-pages">Test data — the 15 benchmark pages</h2>
+<p>All 15 page PNGs, verified plain-text ground truth, runners, and raw JSONL outputs are collated in <strong><a href="https://github.com/sanskrit-coders/llm-eval/tree/master/ocr"><code>sanskrit-coders/llm-eval/ocr/</code></a></strong> (and uploaded to Kaggle dataset <strong><code>vishvasvasuki/indic-ocr-eval</code></strong>).</p>
+<p><code>sub_pNNN</code> / <code>charu_pNNN</code> = <strong>1-based</strong> PDF page of the source; <code>kn_smk</code> filenames keep the <strong>0-based</strong> render index.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Page files</th>
+					<th>Source</th>
+					<th>PDF page (printed)</th>
+					<th>Render / Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>charu_p011_pas.png</code><br><code>charu_p012_svara.png</code></td>
+					<td>archive.org <a href="https://archive.org/details/in.ernet.dli.2015.406302"><code>in.ernet.dli.2015.406302</code></a> → <code>2015.406302.Vyakaran-Mahabhashya.pdf</code> (Charudeva Shastri)</td>
+					<td>11, 12 (6, 7)</td>
+					<td><code>dpi=220</code> — Pure Deva + Hindi + footnotes + svaras</td>
+			</tr>
+			<tr>
+					<td><code>sub_p082_mixed.png</code>, <code>sub_p086_trilingual.png</code>, <code>sub_p087_tamil.png</code>, <code>sub_p088_vedic.png</code>, <code>sub_p256_vrddhi.png</code></td>
+					<td>archive.org <a href="https://archive.org/details/LecturesOnPatanjalisVyakaranaMahabhashya1"><code>LecturesOnPatanjalisVyakaranaMahabhashya1</code></a> → <code>LecturesMahabhasya.pdf</code> (Subrahmanya Sastri Vol. I)</td>
+					<td>82, 86, 87, 88, 256 (9, 13, 14, 15, 183)</td>
+					<td><code>dpi=220</code> — Mixed Eng + IAST + Deva + Tamil + svaras</td>
+			</tr>
+			<tr>
+					<td><code>kn_smk_p030.png</code><br><code>kn_smk_p050.png</code></td>
+					<td><code>rts-kn_smk_1.pdf</code> (Sāracandrikā Kannada edition, local)</td>
+					<td><strong>0-based</strong> 30, 50 → 31, 51</td>
+					<td><code>dpi=200</code>, RGB — Kannada prose + Sanskrit quotes/ślokas</td>
+			</tr>
+			<tr>
+					<td><code>kn_hamsa_p030.png</code></td>
+					<td><code>haMsa-sandeshaH_kn.pdf</code> (Mysore Kannada edition, local)</td>
+					<td>30 (<code>xi</code>)</td>
+					<td><code>dpi=200</code> — Old Kannada with archaic curled nakāra-pollu (<code>ಮಹಾವಿದ್ವಾನ್</code>), <code>D. S. S. Gowda, B.SC.</code></td>
+			</tr>
+			<tr>
+					<td><code>te_pkp_p003.png</code></td>
+					<td><code>pancha-kAla-prakAshaH.pdf</code> (1904/1911 Madras Telugu print, local)</td>
+					<td>3 (preface)</td>
+					<td><code>dpi=600</code> (native 1000×1425) — Tests old curled nakāra-pollu <strong><code>అథచాస్యాదర్శాన్</code></strong>, <code>అస్మిన్</code>, <code>(1904)</code></td>
+			</tr>
+			<tr>
+					<td><code>te_champu_p042.png</code></td>
+					<td><code>rAmalingasharmA_te.pdf</code> (<em>Campū-Rāmāyaṇa</em> Telugu vyākhyāna, local)</td>
+					<td>42 (39)</td>
+					<td><code>dpi=200</code> — Sanskrit verses + superscript footnotes + Telugu comm. + curled <code>మోఘీకుర్వన్</code>, <code>పుత్రీయన్</code>, <code>-స్సన్</code></td>
+			</tr>
+			<tr>
+					<td><code>kane_v4_p058.png</code></td>
+					<td><em>History of Dharmaśāstra</em> <code>v4.pdf</code> (local)</td>
+					<td>100 (58)</td>
+					<td><code>dpi=200</code> — BORI stamp over Devanāgarī fn <code>139–141</code>, unprinted press type (<code>प्रायश्चि[त्तं]</code>)</td>
+			</tr>
+			<tr>
+					<td><code>kane_v5p2_p1158.png</code></td>
+					<td><em>History of Dharmaśāstra</em> <code>v5p2.pdf</code> (local)</td>
+					<td>480 (1158)</td>
+					<td><code>dpi=200</code> — Smudged/ink-bleed Devanāgarī footnotes <code>1881–1883</code> + IAST</td>
+			</tr>
+			<tr>
+					<td><code>kane_v2p2_p1312.png</code></td>
+					<td><em>History of Dharmaśāstra</em> <code>v2p2.pdf</code> (local)</td>
+					<td>621 (1312)</td>
+					<td><code>dpi=200</code> — 2-column dense index with IAST/italics (triggers Gemini copyright block)</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li>Kaggle datasets: <strong><code>vishvasvasuki/indic-ocr-eval</code></strong> (all 15 pages, CC0) and legacy <strong><code>vishvasvasuki/mahabhashya-ocr-eval</code></strong> (7 Mahābhāṣya pages).</li>
+<li>Kaggle kernels: <strong><code>vishvasvasuki/indic-ocr-eval-open</code></strong> (T4, 15 pp: <code>Chitrapathak-2</code>, <code>GLM-OCR</code>, <code>mitra-sanskrit-ocr</code>, <code>surya-ocr-2.5</code>), <strong><code>vishvasvasuki/mahabhashya-ocr-eval-hf</code></strong>, <strong><code>vishvasvasuki/mahabhashya-ocr-eval-qwen3vl</code></strong>.</li>
+<li>Scoring &amp; runners: <a href="https://github.com/sanskrit-coders/llm-eval/tree/master/ocr"><code>sanskrit-coders/llm-eval/ocr/</code></a> (<code>score_eval.py</code>, <code>ground_truth/*.txt</code>, <code>results/*.jsonl</code>, <code>runners/</code>).</li>
+</ul>
+<h3 id="scoring">Scoring</h3>
+<div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>~/gitland/python_venv/bin/python ocr/score_eval.py ocr/results/*.jsonl
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Each JSONL row is <code>{model, file, status, elapsed_s, text}</code>; <code>elapsed_s</code> feeds <em>s/pg</em>. CER is computed against normalized ground truth per page and aggregated per script/book class (<code>All7</code>, <code>All9</code>, <code>All15</code>, <code>Pure Deva</code>, <code>Mixed</code>, <code>Inline Deva</code>, <code>Tamil</code>, <code>Kannada</code>, <code>Telugu</code>, <code>Kane</code>), plus <code>IAST</code>, <code>Svara</code>, and <code>Pollu</code> recall.</p>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li><strong>Vedic svaras are the single biggest differentiator.</strong> Every open-weights VLM scores <code>0%</code>; Gemini 4 and Claude Opus score <code>~100%</code>; Sonnet 5.5 drops them at <code>#medium</code>/<code>#high</code>. Always run <code>vedic_accent_cv</code> when accents must be exact.</li>
+<li><strong>Old Telugu/Kannada nakāra-pollu (<code>౯</code>/<code>೯</code> curl for <code>న్</code>/<code>ನ್</code>)</strong> fools Drive OCR (<code>46%</code> recall), turning <code>అథచాస్యాదర్శాన్</code> into <code>అథచాస్యాద రాక్</code> and <code>ಮಹಾವಿದ್ವಾನ್</code> into <code>ಮಹಾವಿರ್ದ್ಯಾ</code>; Gemini 4 gets <code>100%</code>.</li>
+<li><strong>Small differences are not significant.</strong> CER deltas below <code>~0.2%</code> are within page-to-page noise; prefer the faster/cheaper tier when the difference is that small.</li>
+<li><strong>Re-score before trusting a row</strong> after changing prompts, resize, <code>max_new_tokens</code> or quantisation — several failures here (<code>PaddleOCR</code> loops, <code>mitra</code> v1 4096-token loop, Muse stdout duplication) are settings-sensitive.</li>
+</ul>
+
+  </div>
+</article>
+
+
+        
+
+        
+
+
+
+    <aside class="card border noPrint" id="section-tree-item-ocr_comparison_md">
+        <div class="card-title bg-light-gray border d-flex justify-content-between">
+            <a href="https://sanskrit-coders.github.io/llm-eval/ocr/comparison/">Vision OCR model comparison </a>
+            <a data-toggle="collapse" href="#section-tree-item-body-ocr_comparison_md" role="button" aria-expanded="false" aria-controls="section-tree-item-body-ocr_comparison_md" >…<i class="fas fa-caret-down" class="collapsed"></i> </a>
+        </div>
+        <nav id="section-tree-item-body-ocr_comparison_md" class="card-body p-0 collapse">
+            
+            <li>draft: false</li>
+            
+            <li>iscjklanguage: false</li>
+            
+            <li>title: Vision OCR model comparison</li>
+            
+        </nav>
+    </aside>
+
+
+      </main>
+    </div>
+    <footer class="bg-yellow  p-1 noPrint" role="contentinfo">
+  
+
+  <div id="div_foot_nav_bar" class="row">
+    <a href="https://sanskrit-coders.github.io/llm-eval/search"  class="btn btn-light btn-sm">🥽🔦</a>
+    <div class="row col  d-flex justify-content-center">
+      <div><a id="previousPageFoot" href="" class="btn btn-secondary">###<i class="fas fa-caret-left"></i></a></div>
+      <div ><a id="nextPageFoot" href="" class="btn btn-secondary"><i class="fas fa-caret-right"></i> ### </a></div>
+    </div>
+      <ul id="footer-bar-right-custom" class="list-group list-group-horizontal">
+      </ul>
+  </div>
+  <div id="div_footer_bar" class="container-fluid d-flex justify-content-between">
+    <a class="btn btn-secondary" href="https://github.com/sanskrit-coders/llm-eval/issues/new" >
+      ✉️Contact
+    </a>
+    <a class="btn btn-secondary" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" loading="lazy" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/80x15.png" /></a>
+    <div class="btn small border">
+      
+      <a href="https://github.com/sanskrit-coders/llm-eval/actions/workflows/build.yml"><img loading="lazy" src="https://github.com/sanskrit-coders/llm-eval/actions/workflows/build.yml/badge.svg"> Built </a> on 2026 Dec 8 03:10:58 UTC. (<a href="http://google.com/search?q=03%3a10%3a58%20UTC to IST">IST</a>)
+    </div>
+  </div>
+</footer>
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-33H08JSLQR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-33H08JSLQR');
+</script>
+
+  </body>
+  <script type='text/javascript'>
+    
+    if (window.module_uiLib && module_uiLib.onDocumentReadyTasks) {
+      module_uiLib.onDocumentReadyTasks();
+    }
+  </script>
+  
+</html>

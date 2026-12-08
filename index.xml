@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>&#43;Sanskrit-coders LLM Eval on Sanskrit-coders LLM Eval</title>
+		<link>https://sanskrit-coders.github.io/llm-eval/</link>
+		<description>Recent content in &#43;Sanskrit-coders LLM Eval on Sanskrit-coders LLM Eval</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<atom:link href="https://sanskrit-coders.github.io/llm-eval/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)</title>
+				<link>https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/</guid>
+				<description>&lt;p&gt;Benchmarks for &lt;strong&gt;LLM OCR proofreading, hyphenation and Markdown formatting&lt;/strong&gt; across &lt;strong&gt;6 real OCR inputs&lt;/strong&gt;: Sanskrit (&lt;code&gt;sa&lt;/code&gt;), Kannada-in-Devanāgarī (&lt;code&gt;kn(D)&lt;/code&gt;), Tamil-in-Devanāgarī (&lt;code&gt;ta(D)&lt;/code&gt;), Kannada script (&lt;code&gt;kn&lt;/code&gt;), Telugu script (&lt;code&gt;te&lt;/code&gt;, testing old curled nakāra-pollu like &lt;code&gt;అథచాస్యాద ర్శా౯&lt;/code&gt; → &lt;code&gt;అథచాస్యాదర్శాన్&lt;/code&gt;), and hard Kane &lt;em&gt;History of Dharmaśāstra&lt;/em&gt; pages (&lt;code&gt;Kane&lt;/code&gt;). All models received the same prompt (&lt;code&gt;Sanskrit_devanAgarI_markdown.md&lt;/code&gt; plus a per-language instruction). Use this page to &lt;em&gt;choose&lt;/em&gt; a model/tier; for &lt;em&gt;how to run&lt;/em&gt; the proofreader see the &lt;code&gt;proofreader-hyphenator&lt;/code&gt; skill: &lt;a href=&#34;https://github.com/sanskrit-coders/doc_curation/blob/master/doc_curation/llm/configurer/data/opencode/skills/proofreader-hyphenator/SKILL.md&#34;&gt;SKILL.md&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Vision OCR model comparison</title>
+				<link>https://sanskrit-coders.github.io/llm-eval/ocr/comparison/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://sanskrit-coders.github.io/llm-eval/ocr/comparison/</guid>
+				<description>&lt;p&gt;Benchmarks for &lt;strong&gt;Sanskrit, Vedic-accented, mixed English+Indic, Tamil, Kannada, old Telugu (curled nakāra-pollu), and Kane &lt;em&gt;History of Dharmaśāstra&lt;/em&gt;&lt;/strong&gt; scans, measured head-to-head on &lt;strong&gt;15 hard pages&lt;/strong&gt; (test data below). Use this page to &lt;em&gt;choose&lt;/em&gt; a model; for &lt;em&gt;how to run&lt;/em&gt; each one (Kaggle kernels, &lt;code&gt;datalab_ocr&lt;/code&gt;, Drive OCR, Gemini paragraph repair) see the &lt;code&gt;text-extraction-ocr&lt;/code&gt; skill: &lt;a href=&#34;https://github.com/sanskrit-coders/doc_curation/blob/master/doc_curation/llm/configurer/data/opencode/skills/text-extraction-ocr/SKILL.md&#34;&gt;SKILL.md&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;CER&lt;/strong&gt; = character error rate after Unicode/whitespace normalisation (lower is better).&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;IAST&lt;/strong&gt; / &lt;strong&gt;Svara&lt;/strong&gt; / &lt;strong&gt;Pollu&lt;/strong&gt; = % of Roman-IAST diacritics / Vedic accent marks / archaic Telugu+Kannada curled nakāra-pollu (&lt;code&gt;౯&lt;/code&gt;/&lt;code&gt;೯&lt;/code&gt;-like &lt;code&gt;న్&lt;/code&gt;/&lt;code&gt;ನ್&lt;/code&gt;, e.g. &lt;code&gt;అథచాస్యాదర్శాన్&lt;/code&gt;, &lt;code&gt;ಮಹಾವಿದ್ವಾನ್&lt;/code&gt;) preserved.&lt;/li&gt;&#xA;&lt;li&gt;Script columns: &lt;strong&gt;Pure Deva&lt;/strong&gt; (pure Devanāgarī + Hindi), &lt;strong&gt;Mixed&lt;/strong&gt; (English + IAST + inline Devanāgarī), &lt;strong&gt;Inline Deva&lt;/strong&gt; (Devanāgarī inside English prose), &lt;strong&gt;Tamil&lt;/strong&gt;, &lt;strong&gt;Kannada&lt;/strong&gt; (3 pp), &lt;strong&gt;Telugu&lt;/strong&gt; (2 pp), &lt;strong&gt;Kane&lt;/strong&gt; (3 hard &lt;em&gt;History of Dharmaśāstra&lt;/em&gt; pages).&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;code&gt;s/pg&lt;/code&gt;&lt;/strong&gt; = wall-clock seconds per page (&lt;code&gt;T4&lt;/code&gt; GPU for open weights, API latency for paid).&lt;/li&gt;&#xA;&lt;li&gt;Numbers are our own measurements unless marked &lt;em&gt;vendor&lt;/em&gt; / &lt;em&gt;Sarvam&lt;/em&gt;; &lt;code&gt;-&lt;/code&gt; means the model has not been run on that subset yet.&lt;/li&gt;&#xA;&lt;li&gt;Rows are ordered by usefulness (open weights) and by &lt;code&gt;All9&lt;/code&gt; CER (paid, where the grid&amp;rsquo;s row numbers are the ranks).&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;open-weights--self-hosted&#34;&gt;Open-weights &amp;amp; self-hosted&lt;/h2&gt;&#xA;&lt;p&gt;Includes the Google Drive OCR baseline (&lt;code&gt;15/15&lt;/code&gt; pages) and our full &lt;strong&gt;15-page Kaggle &lt;code&gt;2×T4&lt;/code&gt; run&lt;/strong&gt; (&lt;code&gt;indic_ocr_eval_open.jsonl&lt;/code&gt;) across &lt;code&gt;krutrim-ai-labs/Chitrapathak-2&lt;/code&gt;, &lt;code&gt;datalab-to/surya-ocr-2.5&lt;/code&gt;, &lt;code&gt;buddhist-nlp/mitra-sanskrit-ocr&lt;/code&gt; (&lt;code&gt;max_new_tokens=3072&lt;/code&gt;), and &lt;code&gt;zai-org/GLM-OCR&lt;/code&gt; (alongside the 7-page &lt;code&gt;hf_eval&lt;/code&gt; and &lt;code&gt;qwen3vl_eval&lt;/code&gt; baselines).&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>🥽🔦</title>
+				<link>https://sanskrit-coders.github.io/llm-eval/search/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://sanskrit-coders.github.io/llm-eval/search/</guid>
+				<description>&lt;link href=&#34;../pagefind/pagefind-ui.css&#34; rel=&#34;stylesheet&#34;&gt;&#xA;&lt;script src=&#34;../pagefind/pagefind-ui.js&#34;&gt;&lt;/script&gt;&#xA;&lt;div id=&#34;search&#34;&gt;&lt;/div&gt;&#xA;&lt;script&gt;&#xA;  window.addEventListener(&#39;load&#39;, (event) =&gt; {&#xA;      new PagefindUI({ element: &#34;#search&#34;, showSubResults: true });&#xA;  });&#xA;&lt;/script&gt;</description>
+			</item>
+	</channel>
+</rss>

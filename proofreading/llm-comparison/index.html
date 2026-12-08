@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>Sanskrit-coders LLM Eval  | Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)</title>
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="generator" content="Hugo 0.170.1">
+    
+    
+      <META NAME="ROBOTS" CONTENT="INDEX, FOLLOW">
+    
+
+    <link href="/llm-eval/proofreading/llm-comparison/" rel="alternate" type="application/rss+xml" title="Sanskrit-coders LLM Eval" />
+    <link href="/llm-eval/proofreading/llm-comparison/" rel="feed" type="application/rss+xml" title="Sanskrit-coders LLM Eval" />
+
+    <meta property="og:url" content="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/">
+	<meta property="og:site_name" content="Sanskrit-coders LLM Eval">
+	<meta property="og:title" content="Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)">
+	<meta property="og:description" content="Benchmarks for LLM OCR proofreading, hyphenation and Markdown formatting across 6 real OCR inputs: Sanskrit (sa), Kannada-in-Devanāgarī (kn(D)), Tamil-in-Devanāgarī (ta(D)), Kannada script (kn), Telugu script (te, testing old curled nakāra-pollu like అథచాస్యాద ర్శా౯ → అథచాస్యాదర్శాన్), and hard Kane History of Dharmaśāstra pages (Kane). All models received the same prompt (Sanskrit_devanAgarI_markdown.md plus a per-language instruction). Use this page to choose a model/tier; for how to run the proofreader see the proofreader-hyphenator skill: SKILL.md.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="proofreading">
+
+	<meta itemprop="name" content="Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)">
+	<meta itemprop="description" content="Benchmarks for LLM OCR proofreading, hyphenation and Markdown formatting across 6 real OCR inputs: Sanskrit (sa), Kannada-in-Devanāgarī (kn(D)), Tamil-in-Devanāgarī (ta(D)), Kannada script (kn), Telugu script (te, testing old curled nakāra-pollu like అథచాస్యాద ర్శా౯ → అథచాస్యాదర్శాన్), and hard Kane History of Dharmaśāstra pages (Kane). All models received the same prompt (Sanskrit_devanAgarI_markdown.md plus a per-language instruction). Use this page to choose a model/tier; for how to run the proofreader see the proofreader-hyphenator skill: SKILL.md.">
+	<meta itemprop="wordCount" content="715">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)">
+	<meta name="twitter:description" content="Benchmarks for LLM OCR proofreading, hyphenation and Markdown formatting across 6 real OCR inputs: Sanskrit (sa), Kannada-in-Devanāgarī (kn(D)), Tamil-in-Devanāgarī (ta(D)), Kannada script (kn), Telugu script (te, testing old curled nakāra-pollu like అథచాస్యాద ర్శా౯ → అథచాస్యాదర్శాన్), and hard Kane History of Dharmaśāstra pages (Kane). All models received the same prompt (Sanskrit_devanAgarI_markdown.md plus a per-language instruction). Use this page to choose a model/tier; for how to run the proofreader see the proofreader-hyphenator skill: SKILL.md.">
+<script type="text/javascript">
+    
+    let baseURL = "https:\/\/sanskrit-coders.github.io\/llm-eval\/";
+    let basePath = "/" + baseURL.split("/").slice(3).join("/");
+    let siteParams = JSON.parse("{\u0022build_img\u0022:\u0022https:\/\/github.com\/sanskrit-coders\/llm-eval\/actions\/workflows\/build.yml\/badge.svg\u0022,\u0022build_url\u0022:\u0022https:\/\/github.com\/sanskrit-coders\/llm-eval\/actions\/workflows\/build.yml\u0022,\u0022contactlink\u0022:\u0022https:\/\/github.com\/sanskrit-coders\/llm-eval\/issues\/new\u0022,\u0022env\u0022:\u0022production\u0022,\u0022githubeditmepathbase\u0022:\u0022https:\/\/github.com\/sanskrit-coders\/llm-eval\/edit\/master\/content\/\u0022}");
+    let pageDefaultsList = JSON.parse("[{\u0022scope\u0022:{\u0022pathPrefix\u0022:\u0022\u0022},\u0022values\u0022:{\u0022comments\u0022:true,\u0022layout\u0022:\u0022page\u0022,\u0022search\u0022:true,\u0022sidebar\u0022:\u0022home_sidebar\u0022}}]");
+    let sidebarsData = JSON.parse("{\u0022home_sidebar\u0022:{\u0022contents\u0022:[{\u0022url\u0022:\u0022recdir:\/\/\u0022},{\u0022title\u0022:\u0022GitHub repo\u0022,\u0022url\u0022:\u0022https:\/\/github.com\/sanskrit-coders\/llm-eval\u0022}],\u0022title\u0022:\u0022Benchmarks\u0022}}");
+    let siteBuildTs = "1796699458";
+    
+    var pageRelUrlTree = {};
+    
+    var __sdIndexPromise = (function () {
+        if (typeof location !== "undefined" && location.protocol === "file:") return null;
+        var normBase = baseURL.endsWith("/") ? baseURL : (baseURL + "/");
+        var idxUrl = normBase + "index.json?v=" + siteBuildTs;
+        if (typeof caches !== "undefined" && typeof fetch !== "undefined") {
+            return caches.open("sd-theme-index-v1").then(function (cache) {
+                return cache.match(idxUrl).then(function (cached) {
+                    if (cached) return cached.json();
+                    return fetch(idxUrl).then(function (resp) {
+                        if (!resp.ok) throw new Error("Network response was not ok");
+                        var clone = resp.clone();
+                        cache.keys().then(function (keys) {
+                            var prefix = normBase + "index.json";
+                            keys.forEach(function (k) {
+                                if (k.url.indexOf(prefix) === 0 && k.url !== idxUrl) cache.delete(k);
+                            });
+                        }).catch(function () {});
+                        cache.put(idxUrl, clone).catch(function () {});
+                        return resp.json();
+                    });
+                });
+            }).catch(function () {
+                return fetch(idxUrl).then(function (r) {
+                    if (!r.ok) throw new Error("Network response was not ok");
+                    return r.json();
+                });
+            });
+        }
+        if (typeof fetch !== "undefined") {
+            return fetch(idxUrl).then(function (r) {
+                if (!r.ok) throw new Error("Network response was not ok");
+                return r.json();
+            });
+        }
+        return null;
+    })();
+</script>
+    
+    <script type="text/javascript">
+  let pageVars = {};
+  pageVars.pageUrlMinusBasePath = ("\/llm-eval\/proofreading\/llm-comparison\/".replace(basePath, "/")).replace(/\/+/g, "/");
+  pageVars.pageParams = JSON.parse("{\u0022draft\u0022:false,\u0022iscjklanguage\u0022:false,\u0022logicalName\u0022:\u0022llm-comparison.md\u0022,\u0022title\u0022:\u0022Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)\u0022}");
+  pageVars.pageSource = "proofreading\/llm-comparison.md";
+  console.log(pageVars.pageSource);
+  var pageDefaults = {};
+  for (let possiblePageDefaults of pageDefaultsList) {
+    if (pageVars.pageSource.startsWith(possiblePageDefaults.scope.pathPrefix)) {
+      pageDefaults = possiblePageDefaults.values;
+    }
+  }
+    
+</script>
+
+    
+    
+    
+    
+    <script defer src="/llm-eval/webpack_dist/uiLib-bundle.js"></script>
+
+
+
+
+
+
+
+    <link rel="stylesheet" href="/llm-eval/webpack_dist/uiLib.css">
+<link rel="stylesheet" href="/llm-eval/css/uiLibPrint.css" media="print" >
+<link rel="stylesheet" href="/llm-eval/css/fonts.css" >
+<link rel="stylesheet" href="/llm-eval/css/@fortawesome/fontawesome-free/css/solid.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/llm-eval/css/@fortawesome/fontawesome-free/css/fontawesome.min.css" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="/llm-eval/css/@fortawesome/fontawesome-free/css/solid.min.css">
+  <link rel="stylesheet" href="/llm-eval/css/@fortawesome/fontawesome-free/css/fontawesome.min.css">
+</noscript>
+
+<link rel="alternate" hreflang="sa-Deva" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/" />
+<link rel="alternate" hreflang="sa-Deva" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=devanagari" />
+
+<link rel="alternate" hreflang="sa-Knda" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=kannada" />
+<link rel="alternate" hreflang="sa-Mlym" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=malayalam" />
+<link rel="alternate" hreflang="sa-Telu" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=telugu" />
+<link rel="alternate" hreflang="sa-Taml-t-sa-Taml-m0-superscript" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=tamil_superscripted" />
+<link rel="alternate" hreflang="sa-Taml" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=tamil" />
+<link rel="alternate" hreflang="sa-Gran" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=grantha" />
+
+<link rel="alternate" hreflang="sa-Gujr" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=gujarati" />
+<link rel="alternate" hreflang="sa-Guru" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=gurmukhi" />
+<link rel="alternate" hreflang="sa-Shar" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=sharada" />
+<link rel="alternate" hreflang="sa-Dogr" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=dogra" />
+<link rel="alternate" hreflang="sa-Phag" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=phags_pa" />
+<link rel="alternate" hreflang="sa-Tibt" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=tibetan" />
+<link rel="alternate" hreflang="sa-Sidd" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=siddham" />
+<link rel="alternate" hreflang="sa-Newa" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=newa" />
+<link rel="alternate" hreflang="sa-Modi" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=modi" />
+<link rel="alternate" hreflang="sa-Tirh" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=tirhuta_maithili" />
+<link rel="alternate" hreflang="sa-Gong" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=gondi_gujala" />
+<link rel="alternate" hreflang="sa-Gonm" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=gondi_masaram" />
+
+
+<link rel="alternate" hreflang="sa-Orya" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=oriya" />
+<link rel="alternate" hreflang="sa-Beng-t-sa-Beng-m0-assamese" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=assamese" />
+<link rel="alternate" hreflang="sa-Beng" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=bengali" />
+<link rel="alternate" hreflang="sa-Mtei" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=manipuri" />
+<link rel="alternate" hreflang="sa-Sinh" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=sinhala" />
+<link rel="alternate" hreflang="sa-Limb" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=limbu" />
+<link rel="alternate" hreflang="sa-Lepc" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=lepcha" />
+
+
+<link rel="alternate" hreflang="sa-Cyrl" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=cyrillic" />
+<link rel="alternate" hreflang="sa-Latn-t-sa-Zyyy-m0-iso" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=iso" />
+<link rel="alternate" hreflang="sa-Latn-t-sa-Zyyy-m0-iast" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=iast" />
+<link rel="alternate" hreflang="sa-Aran" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=urdu" />
+<link rel="alternate" hreflang="sa-Avst" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=avestan" />
+
+<link rel="alternate" hreflang="sa-Brah" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=brahmi" />
+<link rel="alternate" hreflang="sa-Khar" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=kharoshthi" />
+<link rel="alternate" hreflang="sa-Zanb" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=zanbazar_square" />
+<link rel="alternate" hreflang="sa-Bhks" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=bhaiksuki" />
+
+<link rel="alternate" hreflang="sa-Bali" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=balinese" />
+<link rel="alternate" hreflang="sa-Java" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=javanese" />
+<link rel="alternate" hreflang="sa-Laoo" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=lao" />
+<link rel="alternate" hreflang="sa-Laoo-t-sa-Laoo-m0-Laopali" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=lao_pali" />
+<link rel="alternate" hreflang="sa-Mymr" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=burmese" />
+<link rel="alternate" hreflang="sa-Mymr-t-sa-Mymr-m0-Mon" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=mon" />
+<link rel="alternate" hreflang="sa-Cham" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=cham" />
+<link rel="alternate" hreflang="sa-Khmr" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=khmer" />
+<link rel="alternate" hreflang="sa-Thai" href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/?transliteration_target=thai" />
+
+  </head>
+
+  <body class="ma0 bg-near-white">
+    
+
+    
+<header class="p-1 bg-yellow noPrint">
+    <nav role="navigation" class="col">
+      <div id="div_top_bar" class="row">
+        <div class="col-md-3 justify-content-start">
+          <a  href="/" class="btn col border">
+            <i class="fas fa-gopuram ">Sanskrit-coders LLM Eval <br/> Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)</i>
+          </a>
+        </div>
+        <div id="div_top_bar_right" class="col-md-auto d-flex justify-content-center">
+          <button class="btn btn-light"  href="#transliterationDropdown" data-toggle="collapse">
+            ✍
+          </button>
+          <select id="transliterationDropdown" size="1" class="collapse" onchange="module_uiLib.default.content.updateTransliteration()">
+            <optgroup label="🌍">
+              <option value="iso">āISO</option>
+              <option value="iso_vedic">āi-āu</option>
+              <option value="cyrillic">пу</option>
+              <option value="urdu">نس</option>
+              <option value="??">🌍??</option>
+            </optgroup>
+            <optgroup label="🛕🧭S">
+              <option value="kannada">ಅ</option>
+              <option value="malayalam">അ</option>
+              <option value="telugu">క</option>
+              <option value="tamil_superscripted">க²</option>
+              <option value="tamil_extended">க</option>
+              <option value="grantha">𑌅</option>
+            </optgroup>
+            <optgroup label="🛕🧭N">
+              <option value="devanagari" selected="">स</option>
+              <option value="gujarati">અ</option>
+              <option value="gurmukhi">ਅ</option>
+            </optgroup>
+            <optgroup label="🛕🧭E">
+              <option value="oriya">ଅ</option>
+              <option value="assamese">অস</option>
+              <option value="bengali">অ</option>
+            </optgroup>
+            <optgroup label="🛕🏺📜">
+              <option value="sharada">𑆑𑇀𑆰</option>
+              <option value="brahmi">𑀅</option>
+            </optgroup>
+            <optgroup label="🛕🌋">
+              <option value="balinese">ᬩᬮᬶ</option>
+            </optgroup>
+          </select>
+          <div>
+          <button class="btn btn-outline-secondary btn-sm"  href="#transliterationDropdownAlt" data-toggle="collapse">
+          (✍)
+          </button>
+          <select id="transliterationDropdownAlt" size="1"  style="font-size:12px" class="bg-light-yellow collapse" onchange="module_uiLib.default.content.updateTransliteration()">
+            <optgroup label="🌍">
+              <option value="iso">āISO</option>
+              <option value="iso_vedic">āi-āu</option>
+              <option value="cyrillic">пу</option>
+              <option value="urdu">نس</option>
+              <option value="??">🌍??</option>
+            </optgroup>
+            <optgroup label="🛕🧭S">
+              <option value="kannada">ಅ</option>
+              <option value="malayalam">അ</option>
+              <option value="telugu">క</option>
+              <option value="tamil_superscripted">க²</option>
+              <option value="tamil_extended">க</option>
+              <option value="grantha">𑌅</option>
+            </optgroup>
+            <optgroup label="🛕🧭N">
+              <option value="devanagari" selected="">स</option>
+              <option value="gujarati">અ</option>
+              <option value="gurmukhi">ਅ</option>
+            </optgroup>
+            <optgroup label="🛕🧭E">
+              <option value="oriya">ଅ</option>
+              <option value="assamese">অস</option>
+              <option value="bengali">অ</option>
+            </optgroup>
+            <optgroup label="🛕🏺📜">
+              <option value="sharada">𑆑𑇀𑆰</option>
+              <option value="brahmi">𑀅</option>
+            </optgroup>
+            <optgroup label="🛕🌋">
+              <option value="balinese">ᬩᬮᬶ</option>
+            </optgroup>
+          </select>
+          </div>
+          <div class="row col d-flex  dropdown">
+            <button class="btn btn-secondary-outline btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              A±
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            <a class="btn btn-secondary btn-sm" onclick="module_uiLib.changeTextSize(2)">A+</a>
+            <a class="btn btn-secondary btn-sm" onclick="module_uiLib.changeTextSize(-2)">A-</a>
+            </div>
+          </div>
+          <button class="btn btn-light btn-sm"  href="#commentStyleDropdown" data-toggle="collapse">
+            🗨
+          </button>
+          <select id="commentStyleDropdown" class="collapse" size="1" onchange="module_uiLib.default.content.updateCommentStyleFromDropdown()">
+            <option value="on">✔</option>
+            <option value="hidden">✗</option>
+          </select>
+          <div><a id="expandAllButton" class="btn btn-secondary" onclick="module_uiLib.default.query.setParamsAndGo({'expandDetails': '.*'})">↕️️</a></div>
+          <div id="printStyleDiv" class="row col d-flex  dropdown">
+          <button class="btn btn-light btn-sm dropdown-toggle"  href="#printStyleDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          🖨
+          </button>
+            <div class="dropdown-menu col" aria-labelledby="printStyleDropdown">
+              <div class="row justify-content-center">
+                <p>Cols:</p>
+                <input type="number" min="1" max="10" value="2" step="1" id="tbColumns" style="width: 3ch;"  accesskey="c"/>
+              </div>
+              <div class="row justify-content-center">
+                <p>A±:</p> <input type="text" id="tbBodyFontSize" value="0.4cm" style="width: 6ch;"  accesskey="f"></input>
+              </div>
+              <div class="row justify-content-center">
+                <p>Incl:</p> <input checked type="checkbox" id="tbIncludeStyle" value="on"></input>
+                <button id="btnPrintStyle" onclick="module_uiLib.default.content.updatePrintStyle()">🖨
+                </button>
+              </div>
+            </div>
+        </div>
+        </div>
+        <div id="audioDiv" class="row col d-flex  dropdown">
+          <button class="btn btn-secondary-outline btn-sm dropdown-toggle" type="button" id="audioDropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            🎧
+          </button>
+          <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <a id="speakerButton" class="btn btn-outline-secondary btn-sm" onclick="module_uiLib.default.content.handleSpeakToggle()">⏯</a>
+          <button id="speakerPauseButton" class="btn btn-outline-secondary btn-sm" onclick="module_uiLib.default.content.handlePauseToggle()">⏸</button>
+            <div id="audioOptionsDiv" class="row justify-content-center" >
+              <div>
+                <p class="lead">Vol</p>
+                <input type="range" min="0" max="1" value="1" step="0.1" id="volume" />
+                <span id="volume-label" class="ms-2">1</span>
+              </div>
+              <div class="mx-5">
+                <p class="lead">Rate</p>
+                <input type="range" min="0.1" max="10" value="1" id="rate" step="0.1" />
+                <span id="rate-label" class="ms-2">1</span>
+              </div>
+              <div>
+                <p class="lead">Pitch</p>
+                <input type="range" min="0" max="2" value="1" step="0.1" id="pitch" />
+                <span id="pitch-label" class="ms-2">1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="https://sanskrit-coders.github.io/llm-eval/search"  class="btn btn-light btn-sm">🥽🔦</a>
+        <div class="row col  d-flex justify-content-center">
+          <div><a id="previousPage" href="" class="btn btn-secondary">###<i class="fas fa-caret-left"></i></a></div>
+          <div ><a id="nextPage" href="" class="btn btn-secondary"><i class="fas fa-caret-right"></i> ### </a></div>
+        </div>
+        <ul id="top-bar-right-custom" class="list-group list-group-horizontal">
+        </ul>
+      </div>
+    </nav>
+</header>
+
+    
+    <div class="row" name="contentRow">
+      
+      <aside class="col-md-3 card border noPrint " id="sidebar">
+          <div id="fastSearch">
+              <datalist id="pageDataList"></datalist>
+              <input id="searchInput" placeholder="शीर्षिकान्विष्यताम्" list="pageDataList" onchange="module_uiLib.default.navigation.pageLoader()">
+          </div>
+          <details open  class="bg-light-gray" >
+              <summary id="sidebarToggleLink" onclick="module_uiLib.default.navigation.sidebarToggleHandler()">
+            Menu
+              </summary>
+              <ul id="sidebarBody" class="list pl2 p-0 bg-yellow">
+              </ul>
+          </details>
+      </aside>
+      <main class="col p-3" role="main" data-pagefind-body>
+        
+<header class='border d-flex justify-content-between'>
+    <h1 id="Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)">Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)</h1>
+    
+    <a id="editLink" class="btn btn-primary noPrint"  href="https://github.com/sanskrit-coders/llm-eval/edit/master/content/proofreading/llm-comparison.md"><i class="fas fa-edit"></i></a>
+    
+</header>
+<article>
+  <aside id="toc_card" class="card border noPrint ">
+    <details id="toc_header">
+        <summary>What's in this page?</summary>
+      <div id="toc_body" class="p-0">
+        
+        <ul id="toc_ul" class="list p-0">
+        </ul>
+      </div>
+    </details>
+    <div id="progressBarDiv" class="row d-flex justify-content-center">
+      🐎💪<progress id="progressLoading" value="0" max="100"> 32% </progress>
+    </div>
+  </aside>
+  <div id="post_content">
+  <p>Benchmarks for <strong>LLM OCR proofreading, hyphenation and Markdown formatting</strong> across <strong>6 real OCR inputs</strong>: Sanskrit (<code>sa</code>), Kannada-in-Devanāgarī (<code>kn(D)</code>), Tamil-in-Devanāgarī (<code>ta(D)</code>), Kannada script (<code>kn</code>), Telugu script (<code>te</code>, testing old curled nakāra-pollu like <code>అథచాస్యాద ర్శా౯</code> → <code>అథచాస్యాదర్శాన్</code>), and hard Kane <em>History of Dharmaśāstra</em> pages (<code>Kane</code>). All models received the same prompt (<code>Sanskrit_devanAgarI_markdown.md</code> plus a per-language instruction). Use this page to <em>choose</em> a model/tier; for <em>how to run</em> the proofreader see the <code>proofreader-hyphenator</code> skill: <a href="https://github.com/sanskrit-coders/doc_curation/blob/master/doc_curation/llm/configurer/data/opencode/skills/proofreader-hyphenator/SKILL.md">SKILL.md</a>.</p>
+<ul>
+<li><strong>Language columns</strong> = known OCR/source errors caught out of the checklist (<code>12/12</code> <code>sa</code>, <code>8/8</code> <code>kn(D)</code>, <code>5/5</code> <code>ta(D)</code>, <code>10/10</code> <code>kn</code>, <code>10/10</code> <code>te</code>, <code>10/10</code> <code>Kane</code>). An asterisk <code>*</code> on <code>kn</code>/<code>te</code>/<code>Kane</code> means the model fixed the content but used an <code>[[OLD|]]</code> deletion or nested <code>[[??]]</code> that <code>strict_markers=True</code> flags for review.</li>
+<li><strong><code>✓</code> / <code>✗</code> / <code>–</code></strong> after the model = passes / fails / not applicable for <code>validate_proofread_markdown(..., strict_markers=True)</code> on the core TMK eval — no silent edits outside <code>[[OLD|NEW]]</code>, balanced markers, <code>मूलम्</code> blocks untouched.</li>
+<li><strong><code>s/pg</code></strong> = wall-clock seconds for one snippet through <code>agy</code> (Gemini), Kaggle T4 (<code>Qwen3-14B</code> LoRA), or local CPU (<code>hyphene</code> ONNX).</li>
+</ul>
+<div class="spreadsheet" src="../llm-comparison.toml" fullHeightWithRowsPerScreen=11> </div>
+<blockquote>
+<p><strong>Default routing:</strong> Use <strong><code>antigravity</code> <code>gemini-4-hydrogen#medium</code></strong> (or <code>gemini-4-hydrogen</code> via <code>llm/gemini</code> when API keys are unthrottled) for Sanskrit, Kannada, Tamil, and Telugu OCR proofreading; escalate severely degraded Sanskrit/Kane footnotes to <code>gemini-4-neon#medium</code> or <code>gemini-4-hydrogen#high</code>. Always run <code>validate_proofread_markdown(..., strict_markers=True)</code> on outputs.</p>
+</blockquote>
+<ul>
+<li><strong><code>gemini-4-hydrogen#medium</code> is the default</strong> — <code>12/12</code> sa, <code>8/8</code> kn(D), <code>5/5</code> ta(D), <strong><code>9/10</code> kn</strong> (catches <code>Louie was.</code> → <code>ವೆಂಬುದೇ ಭಾವನೆ.</code> and archaic <code>ಮಹಾವಿರ್ದ್ಯಾ</code> → <code>ಮಹಾವಿದ್ವಾನ್</code>), <strong><code>10/10</code> te</strong> (<code>అథచాస్యాదర్శాన్</code>, <code>అస్మిన్</code>, <code>పుత్రీయన్</code>, <code>సన్</code>), and <strong><code>7/10</code> Kane</strong> (honestly marks severely smudged <code>विष्फद्विकारश्च</code> as <code>[[??]]</code>).</li>
+<li><strong><code>gemini-4-neon#medium</code> wins on hard Kane footnotes</strong> (<code>10/10</code> Kane: recovers <code>स्विष्टकृद्-विकारश् च</code> and <code>सङ्कर्षे वक्ष्यते</code> from smudged BORI-stamped Devanāgarī, <code>10/10</code> te) at ~2× the latency of <code>hydrogen#medium</code>.</li>
+<li><strong><code>#xhigh</code> buys precision, not coverage, at 10–20× the time</strong> (<code>361–762 s</code>, <code>61k–88k</code> tokens). Reserve it for short critical passages where <code>[[??]]</code> honesty matters most.</li>
+<li><strong><code>#low</code> is a fast first pass for <code>te</code>/<code>ta(D)</code>/<code>sa</code></strong> (<code>10/10</code> te, <code>5/5</code> ta(D), <code>12/12</code> sa in <code>20–33 s</code>), but misses Kannada (<code>6/8</code> kn(D), <code>7/10</code> kn — keeps <code>ವರದಾಚಾರರು</code>, misses <code>ವಾಜಿವಕ್ತ್ರ</code>).</li>
+<li><strong><code>muse-spark-1.3</code> at <code>low</code>/<code>medium</code> is actively harmful</strong> for Indic OCR: rewrites valid Sanskrit (<code>न्यरूपि→निरूपि</code>), breaks inline sandhi, and &ldquo;corrects&rdquo; Tamil phonology (<code>प्रम्ह→ब्रह्म</code>, <code>पोदायनर्→बोधायनर्</code>).</li>
+<li><strong>Open-weights <code>Qwen3-14B</code> LoRA (live Kaggle T4 eval <code>vishvasvasuki/qwen3-14b-sanskrit-proofreader-infer</code>)</strong>: <code>97.0%</code> char sim on clean held-out Sanskrit, clean hyphenation on <code>sa</code> (<code>191 s</code>), <strong>but <code>0/12</code> / <code>0/8</code> / <code>0/5</code> live OCR typo proposals</strong> (misses <code>देह / तिरेकं</code>, <code>घनीयम्</code>, <code>Louie was.</code>), leaves <code>kn(D)</code> headers (<code>300 s</code>), and corrupts Tamil prose (<code>532 s</code>). Use <strong><code>distill 7.95M ONNX</code></strong> (<code>60/60</code> clean Sanskrit hyphenation in <code>~10 ms</code>/sentence on CPU) when OCR repair is not needed.</li>
+</ul>
+<h2 id="test-data--the-6-benchmark-snippets">Test data — the 6 benchmark snippets</h2>
+<p>All inputs, per-language prompts, scoring script (<code>score_eval.py</code>), and raw outputs live in <strong><a href="https://github.com/sanskrit-coders/llm-eval/tree/master/proofreading"><code>sanskrit-coders/llm-eval/proofreading/</code></a></strong>; the base system prompt is <a href="https://github.com/vishvAsa/sanskrit/blob/content/content/lekhanam/proofreader/llm/prompt/Sanskrit_devanAgarI_markdown.md"><code>Sanskrit_devanAgarI_markdown.md</code></a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Snippet</th>
+					<th>Size</th>
+					<th>Source / content</th>
+					<th>Checklist</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sa.md</code></td>
+					<td>~3.3 KB</td>
+					<td>Sanskrit commentary (<em>Sarvārtha-siddhi</em>) with a <code>&lt;details&gt;&lt;summary&gt;मूलम्&lt;/summary&gt;</code> verse block kept verbatim</td>
+					<td>12 OCR/source errors (<code>देह / तिरेकं → देहातिरेकं</code>, <code>घनीयम् → गणनीयम्</code>, <code>6-4-2 → 4-4-2</code>, inline sandhi)</td>
+			</tr>
+			<tr>
+					<td><code>kn_deva.md</code></td>
+					<td>~4.0 KB</td>
+					<td>Kannada commentary in Devanāgarī + embedded Sanskrit; stray page headers (<code>जीवसर</code>, <code>87</code>, <code>- 72 -</code>, <code>श्लोक 2]</code>)</td>
+					<td>8 OCR errors (<code>स्याब्यास्</code>, <code>वर्ष्म</code>, <code>चर्मदृष्टेर्</code>); Kannada words must <strong>not</strong> be hyphenated</td>
+			</tr>
+			<tr>
+					<td><code>ta_deva.md</code></td>
+					<td>~8.6 KB</td>
+					<td>Tamil commentary in Devanāgarī + embedded Sanskrit ślokas; Tamil prose must stay intact</td>
+					<td>5 embedded-Sanskrit errors (<code>वेङ्गडनादार्य</code>, <code>कविदार्गिग</code>, <code>ह्रुदि</code>, …); <code>0</code> Tamil over-edits</td>
+			</tr>
+			<tr>
+					<td><code>kn.md</code></td>
+					<td>~2.0 KB</td>
+					<td>Real Drive OCR in <strong>Kannada script</strong> (<em>Haṃsasandeśa</em> <code>xi</code> + <em>Rahasyatrayasāra</em> ślokas)</td>
+					<td>10 errors: <code>Louie was.</code> → <code>ವೆಂಬುದೇ ಭಾವನೆ.</code>, archaic <code>ಮಹಾವಿರ್ದ್ಯಾ</code> → <code>ಮಹಾವಿದ್ವಾನ್</code>, broken Sanskrit ślokas; Kannada prose unhyphenated</td>
+			</tr>
+			<tr>
+					<td><code>te.md</code></td>
+					<td>~3.4 KB</td>
+					<td>Real Drive OCR in <strong>Telugu script</strong> (<em>Pañcakālaprakāśa</em> 1904 preface + <em>Campū-Rāmāyaṇa</em> commentary)</td>
+					<td>10 errors: <strong><code>అథచాస్యాద ర్శా౯</code> → <code>అథచాస్యాదర్శాన్</code></strong>, <code>అస్మిక్</code> → <code>అస్మిన్</code>, <code>పుత్త్రియ౯</code> → <code>పుత్రీయన్</code>, <code>కారస్సక్</code> → <code>కారస్సన్</code></td>
+			</tr>
+			<tr>
+					<td><code>kane.md</code></td>
+					<td>~4.8 KB</td>
+					<td>Raw OCR of Kane <em>History of Dharmaśāstra</em> (<code>v5p2</code> p. 1158 + <code>v4</code> p. 722)</td>
+					<td>10 errors: smudged Devanāgarī footnotes (<code>विष्फद्विकारश्च</code>, <code>सावल्यते</code>, <code>घातिक 4400</code>), IAST, BORI stamp noise (<code>Irof</code>, <code>diw. Bodo</code>, <code>ISO OZI</code>), <code>[[Pnnn]]</code> preserved</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li><strong>Scores are error-recall checklists, not CER.</strong> Check <code>✓</code>/<code>✗</code> (<code>strict_markers=True</code>) and false-edit notes alongside recall — e.g. <code>hydrogen#medium</code> and <code>neon#medium</code> emit <code>[[OLD|]]</code> empty-right deletions for stamp noise on <code>kane.md</code> / <code>te.md</code>, which <code>strict_markers=True</code> flags for review.</li>
+<li><strong>Snippet length drives speed.</strong> <code>ta_deva.md</code> (~8.6 KB) and <code>kane.md</code> (~4.8 KB) take longer than <code>kn.md</code> (~2.0 KB); compare tiers within the same language.</li>
+<li><strong><code>Qwen3-14B</code> base metrics</strong> (<code>92.9%</code> char sim, <code>25.0%</code> clause breaks, <code>18.6%</code> padapatha) are from <code>eval_report.json</code>; <code>distill 7.95M ONNX</code> (<code>60/60</code>) is from <code>distill_eval_report.json</code>.</li>
+</ul>
+
+  </div>
+</article>
+
+
+        
+
+        
+
+
+
+    <aside class="card border noPrint" id="section-tree-item-proofreading_llm-comparison_md">
+        <div class="card-title bg-light-gray border d-flex justify-content-between">
+            <a href="https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/">Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane) </a>
+            <a data-toggle="collapse" href="#section-tree-item-body-proofreading_llm-comparison_md" role="button" aria-expanded="false" aria-controls="section-tree-item-body-proofreading_llm-comparison_md" >…<i class="fas fa-caret-down" class="collapsed"></i> </a>
+        </div>
+        <nav id="section-tree-item-body-proofreading_llm-comparison_md" class="card-body p-0 collapse">
+            
+            <li>draft: false</li>
+            
+            <li>iscjklanguage: false</li>
+            
+            <li>title: Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)</li>
+            
+        </nav>
+    </aside>
+
+
+      </main>
+    </div>
+    <footer class="bg-yellow  p-1 noPrint" role="contentinfo">
+  
+
+  <div id="div_foot_nav_bar" class="row">
+    <a href="https://sanskrit-coders.github.io/llm-eval/search"  class="btn btn-light btn-sm">🥽🔦</a>
+    <div class="row col  d-flex justify-content-center">
+      <div><a id="previousPageFoot" href="" class="btn btn-secondary">###<i class="fas fa-caret-left"></i></a></div>
+      <div ><a id="nextPageFoot" href="" class="btn btn-secondary"><i class="fas fa-caret-right"></i> ### </a></div>
+    </div>
+      <ul id="footer-bar-right-custom" class="list-group list-group-horizontal">
+      </ul>
+  </div>
+  <div id="div_footer_bar" class="container-fluid d-flex justify-content-between">
+    <a class="btn btn-secondary" href="https://github.com/sanskrit-coders/llm-eval/issues/new" >
+      ✉️Contact
+    </a>
+    <a class="btn btn-secondary" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" loading="lazy" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/80x15.png" /></a>
+    <div class="btn small border">
+      
+      <a href="https://github.com/sanskrit-coders/llm-eval/actions/workflows/build.yml"><img loading="lazy" src="https://github.com/sanskrit-coders/llm-eval/actions/workflows/build.yml/badge.svg"> Built </a> on 2026 Dec 8 03:10:58 UTC. (<a href="http://google.com/search?q=03%3a10%3a58%20UTC to IST">IST</a>)
+    </div>
+  </div>
+</footer>
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-33H08JSLQR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-33H08JSLQR');
+</script>
+
+  </body>
+  <script type='text/javascript'>
+    
+    if (window.module_uiLib && module_uiLib.onDocumentReadyTasks) {
+      module_uiLib.onDocumentReadyTasks();
+    }
+  </script>
+  
+</html>

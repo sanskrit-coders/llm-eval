@@ -8,9 +8,10 @@
 - `ground_truth/` — verified plain-text ground truth (`<stem>.txt`) for all 15 pages.
 - `runners/` — Kaggle & API runners:
   - `indic_ocr_eval/` (`vishvasvasuki/indic-ocr-eval-open`, T4, 15 pp: `Chitrapathak-2`, `GLM-OCR`, `mitra-sanskrit-ocr`, `surya-ocr-2.5`)
+  - `bharatgen_eval/` (2×T4, 15 pp: `bharatgenai/Patram1.5-7B`, `bharatgenai/patram-7b-instruct@patram1.2`)
   - `hf_eval/`, `qwen3vl_eval/`, `mitra_eval/`, `eval_paid_models.py`
   - Kaggle dataset: `vishvasvasuki/indic-ocr-eval` (15 pp) and legacy `vishvasvasuki/mahabhashya-ocr-eval` (7 pp).
-- `results/` — raw per-page JSONL outputs (`hf_ocr_eval.jsonl`, `qwen3vl_ocr_eval.jsonl`, `mitra_eval_v1.jsonl`, `ocr_eval_paid_all.jsonl`, `ocr_eval_paid_new6.jsonl`, `ocr_eval_drive_7pp.jsonl`, `ocr_eval_drive_kn.jsonl`, `ocr_eval_drive_new6.jsonl`).
+- `results/` — raw per-page JSONL outputs (`indic_ocr_eval_open.jsonl`, `bharatgen_ocr_eval.jsonl`, `hf_ocr_eval.jsonl`, `qwen3vl_ocr_eval.jsonl`, `mitra_eval_v1.jsonl`, `ocr_eval_paid_all.jsonl`, `ocr_eval_paid_new6.jsonl`, `ocr_eval_drive_7pp.jsonl`, `ocr_eval_drive_kn.jsonl`, `ocr_eval_drive_new6.jsonl`).
 
 ## Score
 

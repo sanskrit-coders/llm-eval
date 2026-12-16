@@ -13,7 +13,7 @@ Benchmarks for **Sanskrit, Vedic-accented, mixed English+Indic, Tamil, Kannada, 
 
 ## Open-weights & self-hosted
 
-Includes the Google Drive OCR baseline (`15/15` pages) and our full **15-page Kaggle `2×T4` run** (`indic_ocr_eval_open.jsonl`) across `krutrim-ai-labs/Chitrapathak-2`, `datalab-to/surya-ocr-2.5`, `buddhist-nlp/mitra-sanskrit-ocr` (`max_new_tokens=3072`), and `zai-org/GLM-OCR` (alongside the 7-page `hf_eval` and `qwen3vl_eval` baselines).
+Includes the Google Drive OCR baseline (`15/15` pages), our full **15-page Kaggle `2×T4` runs** (`indic_ocr_eval_open.jsonl` across `krutrim-ai-labs/Chitrapathak-2`, `datalab-to/surya-ocr-2.5`, `buddhist-nlp/mitra-sanskrit-ocr`, `zai-org/GLM-OCR`, and `bharatgen_ocr_eval.jsonl` across `bharatgenai/Patram1.5-7B` and `bharatgenai/patram-7b-instruct@patram1.2`), plus the 7-page `hf_eval` and `qwen3vl_eval` baselines.
 
 <div class="spreadsheet" src="../open-weight-models.toml" fullHeightWithRowsPerScreen=9> </div>
 
@@ -23,9 +23,10 @@ Includes the Google Drive OCR baseline (`15/15` pages) and our full **15-page Ka
 - **`datalab-to/chandra-ocr-2`** (`5.3B`) remains #1 open-weights for **Roman IAST (`85%` recall)** + Devanāgarī + layout — needs `chandra-ocr`/`vllm` or bbox dedup to avoid wrap-around duplication.
 - **`tadeva-maNipravALa-ocr`** (CPU, `~5 s/page`) remains the best zero-GPU bulk pipeline for intra-word Devanāgarī↔Tamil Maṇipravāḷa (`0.37%` on Maṇipravāḷa corpus, `7.62%` on `sub_p087`).
 - **`Qwen3-VL`** is for English + IAST diacritics (`82–92%` recall) and footnote/layout QA — never quantize below `Q4_K_M` on Indic scans.
+- **`bharatgenai/Patram1.5-7B` & `patram-7b-instruct@patram1.2`** (`7.8B`/`7B`, Apache-2.0, `2×T4`): `Patram1.5-7B` achieves **`91%` IAST recall** and **`2.80%` CER on 2-column English/IAST `kane_v2p2_p1312`**, **but lags badly on Indic scripts** (`26.06%` All15, `10.92%` pure Devanāgarī with conjunct errors, `38.10%` Tamil, `31.51%` Kannada, `112.64%` Telugu with 2 repeat loops, `172 s/pg`). Predecessor `patram-7b-instruct@patram1.2` (`80.88%` All15, `10` loops, `463 s/pg`) is English-only in practice.
 - **No open-weights model preserves Vedic svaras** (`0%` everywhere). For printed udātta/svarita bars use `doc_curation.pdf.ocr.vedic_accent_cv`.
 - **Google Drive OCR** at `2.9–7.7 s/page` (`9.38%` across all 15 pp) and zero GPU quota remains the default first pass — note that on old Telugu/Kannada print it achieves only **`46%` nakāra-pollu recall** (`అథచాస్యాద రాక్` for `అథచాస్యాదర్శాన్`; `Louie was.` for `ವೆಂಬುದೇ ಭಾವನೆ.`).
-- **Avoid `PaddleOCR-VL-1.5` (`52.84%`) and `zai-org/GLM-OCR` (`79.48%`, 8 loops)** on Indic scripts — `GLM-OCR` emits Malayalam (`അല്ലെങ്കിൽ`) loops on Telugu and Devanāgarī (`स्तान्तर`) loops on Kannada (only usable on English/IAST pages like `kane_v2p2_p1312` at `2.98%`).
+- **Avoid `PaddleOCR-VL-1.5` (`52.84%`), `zai-org/GLM-OCR` (`79.48%`, 8 loops), and `bharatgenai/patram-7b-instruct@patram1.2` (`80.88%`, 10 loops)** on Indic scripts — `GLM-OCR` emits Malayalam (`അല്ലെങ്കിൽ`) loops on Telugu and Devanāgarī (`स्तान्तर`) loops on Kannada (only usable on English/IAST pages like `kane_v2p2_p1312` at `2.98%`).
 
 ## Paid / token-limited vision models
 
@@ -60,7 +61,7 @@ All 15 page PNGs, verified plain-text ground truth, runners, and raw JSONL outpu
 | `kane_v2p2_p1312.png` | *History of Dharmaśāstra* `v2p2.pdf` (local) | 621 (1312) | `dpi=200` — 2-column dense index with IAST/italics (triggers Gemini copyright block) |
 
 - Kaggle datasets: **`vishvasvasuki/indic-ocr-eval`** (all 15 pages, CC0) and legacy **`vishvasvasuki/mahabhashya-ocr-eval`** (7 Mahābhāṣya pages).
-- Kaggle kernels: **`vishvasvasuki/indic-ocr-eval-open`** (T4, 15 pp: `Chitrapathak-2`, `GLM-OCR`, `mitra-sanskrit-ocr`, `surya-ocr-2.5`), **`vishvasvasuki/mahabhashya-ocr-eval-hf`**, **`vishvasvasuki/mahabhashya-ocr-eval-qwen3vl`**.
+- Kaggle runners & results: `bharatgen_eval/` (`bharatgen_ocr_eval.jsonl` — `Patram1.5-7B`, `patram-7b-instruct@patram1.2` on `2×T4` via `vishvasvasuki/indic-ocr-eval-open`), **`vishvasvasuki/indic-ocr-eval-open`** (`Chitrapathak-2`, `GLM-OCR`, `mitra-sanskrit-ocr`, `surya-ocr-2.5`), **`vishvasvasuki/mahabhashya-ocr-eval-hf`**, **`vishvasvasuki/mahabhashya-ocr-eval-qwen3vl`**.
 - Scoring & runners: [`sanskrit-coders/llm-eval/ocr/`](https://github.com/sanskrit-coders/llm-eval/tree/master/ocr) (`score_eval.py`, `ground_truth/*.txt`, `results/*.jsonl`, `runners/`).
 
 ### Scoring

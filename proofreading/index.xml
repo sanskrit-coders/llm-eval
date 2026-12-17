@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>&#43;Proofreading Eval on Sanskrit-coders LLM Eval</title>
+		<link>https://sanskrit-coders.github.io/llm-eval/proofreading/</link>
+		<description>Recent content in &#43;Proofreading Eval on Sanskrit-coders LLM Eval</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<atom:link href="https://sanskrit-coders.github.io/llm-eval/proofreading/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Proofreader LLM comparison (Sanskrit, Kannada, Tamil, Telugu, Kane)</title>
+				<link>https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://sanskrit-coders.github.io/llm-eval/proofreading/llm-comparison/</guid>
+				<description>&lt;p&gt;Benchmarks for &lt;strong&gt;LLM OCR proofreading, hyphenation and Markdown formatting&lt;/strong&gt; across &lt;strong&gt;6 real OCR inputs&lt;/strong&gt;: Sanskrit (&lt;code&gt;sa&lt;/code&gt;), Kannada-in-Devanāgarī (&lt;code&gt;kn(D)&lt;/code&gt;), Tamil-in-Devanāgarī (&lt;code&gt;ta(D)&lt;/code&gt;), Kannada script (&lt;code&gt;kn&lt;/code&gt;), Telugu script (&lt;code&gt;te&lt;/code&gt;, testing old curled nakāra-pollu like &lt;code&gt;అథచాస్యాద ర్శా౯&lt;/code&gt; → &lt;code&gt;అథచాస్యాదర్శాన్&lt;/code&gt;), and hard Kane &lt;em&gt;History of Dharmaśāstra&lt;/em&gt; pages (&lt;code&gt;Kane&lt;/code&gt;). All models received the same prompt (&lt;code&gt;Sanskrit_devanAgarI_markdown.md&lt;/code&gt; plus a per-language instruction). Use this page to &lt;em&gt;choose&lt;/em&gt; a model/tier; for &lt;em&gt;how to run&lt;/em&gt; the proofreader see the &lt;code&gt;proofreader-hyphenator&lt;/code&gt; skill: &lt;a href=&#34;https://github.com/sanskrit-coders/doc_curation/blob/master/doc_curation/llm/configurer/data/opencode/skills/proofreader-hyphenator/SKILL.md&#34;&gt;SKILL.md&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

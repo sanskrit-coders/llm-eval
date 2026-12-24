@@ -30,6 +30,15 @@ ALL7_FILES = {
   "sub_p256_vrddhi.png",
 }
 ALL9_FILES = ALL7_FILES | {"kn_smk_p030.png", "kn_smk_p050.png"}
+TE_BV_FILES = {"te_bv_p481.png", "te_bv_p482.png"}
+ALL15_FILES = ALL9_FILES | {
+  "kn_hamsa_p030.png",
+  "te_pkp_p003.png",
+  "te_champu_p042.png",
+  "kane_v4_p058.png",
+  "kane_v5p2_p1158.png",
+  "kane_v2p2_p1312.png",
+}
 
 IAST_CHARS = set("āīūṛṝḷḹṅñṭḍṇśṣḥṃṁēōĀĪŪṚṜḶḸṄÑṬḌṆŚṢḤṂṀĒŌ")
 
@@ -148,8 +157,9 @@ def score_records(records: list[dict], gt_map: dict[str, str] | None = None) -> 
       gt = strip_svaras(norm_text(gt_raw))
       hyp = strip_svaras(norm_text(hyp_raw))
       d = levenshtein(gt, hyp)
-      d15 += d
-      l15 += len(gt)
+      if fname in ALL15_FILES:
+        d15 += d
+        l15 += len(gt)
       if fname in ALL9_FILES:
         d9 += d
         l9 += len(gt)
@@ -163,7 +173,7 @@ def score_records(records: list[dict], gt_map: dict[str, str] | None = None) -> 
       elif fname.startswith("kn_"):
         kn_d += d
         kn_l += len(gt)
-      elif fname.startswith("te_"):
+      elif fname.startswith("te_") and fname not in TE_BV_FILES:
         te_d += d
         te_l += len(gt)
       elif fname.startswith("kane_"):
@@ -203,9 +213,12 @@ def score_records(records: list[dict], gt_map: dict[str, str] | None = None) -> 
     all7 = _cer(d7, l7)
     all9 = _cer(d9, l9)
     all15 = _cer(d15, l15)
-    sort_k = all15 if len(fmap) == len(gt_map) else (all9 if l9 and len(fmap) >= 9 else (all7 if l7 else 999.0))
+    if l15 == 0:
+      continue
+    n_15 = sum(1 for f in fmap if f in ALL15_FILES)
+    sort_k = all15 if n_15 == len(ALL15_FILES) else (all9 if l9 and n_15 >= 9 else (all7 if l7 else 999.0))
     rows.append((
-      sort_k, model, len(fmap), len(gt_map),
+      sort_k, model, n_15, len(ALL15_FILES),
       all7, all9, all15,
       _cer(ch_d, ch_l), _cer(sub_d, sub_l), _cer(id_d, id_l),
       _cer(tam_d, tam_l), _cer(kn_d, kn_l), _cer(te_d, te_l), _cer(ka_d, ka_l),
@@ -230,6 +243,46 @@ def score_records(records: list[dict], gt_map: dict[str, str] | None = None) -> 
       f"{_fmt(idc, 7)} | {_fmt(tam)} | {_fmt(kn, 7)} | {_fmt(te)} | {_fmt(ka)} | "
       f"{iast_s} | {sv_s} | {pol_s} | {avg_t:5.1f} | {loops:4d}"
     )
+
+  # Separate summary for Telugu + sparse Tamil (te_bv_p481, te_bv_p482)
+  bv_rows = []
+  for model, fmap in by_model.items():
+    bv_files = sorted(f for f in fmap if f in TE_BV_FILES and f in gt_map)
+    if not bv_files:
+      continue
+    tot_d = tot_l = z_h = z_t = r_h = r_t = p_h = p_t = tam_leak = 0
+    bv_times = []
+    for fname in bv_files:
+      rec = fmap[fname]
+      gt = re.sub(r"^(?:481|482|ప—61|\d+\-\d+)\s*", "", norm_text(gt_map[fname]))
+      hyp_raw = rec.get("text", "")
+      hyp = re.sub(r"^(?:481|482|ప—61|\d+\-\d+)\s*", "", norm_text(hyp_raw))
+      tot_d += levenshtein(gt, hyp)
+      tot_l += len(gt)
+      if rec.get("elapsed_s") is not None:
+        bv_times.append(float(rec["elapsed_s"]))
+      gt_z = gt.count("ఴ")
+      z_t += gt_z
+      z_h += min(gt_z, hyp.count("ఴ") + hyp.count("ழ"))
+      gt_r = gt.count("ఱ")
+      r_t += gt_r
+      r_h += min(gt_r, hyp.count("ఱ") + hyp.count("ற"))
+      gt_p = gt.count("న్")
+      p_t += gt_p
+      p_h += min(gt_p, hyp.count("న్"))
+      tam_leak += len(re.findall(r"[\u0B80-\u0BFF]", hyp_raw))
+    bv_cer = _cer(tot_d, tot_l) or 999.0
+    bv_rows.append((bv_cer, model, len(bv_files), z_h, z_t, r_h, r_t, p_h, p_t, tam_leak, sum(bv_times) / len(bv_times) if bv_times else 0.0))
+
+  if bv_rows:
+    print("\n=== Telugu + sparse Tamil (te_bv_p481, te_bv_p482) ===")
+    print(f"{'Model':46s} | {'TeBV':>6s} | {'ఴ/ழ':>6s} | {'ఱ/ற':>6s} | {'న్':>6s} | {'TaLeak':>6s} | {'s/pg':>5s}")
+    print("-" * 98)
+    for bv_cer, model, n_bv, z_h, z_t, r_h, r_t, p_h, p_t, tam_leak, avg_t in sorted(bv_rows):
+      lbl = f"{model} ({n_bv}/2)" if n_bv != 2 else model
+      print(
+        f"{lbl:46s} | {_fmt(bv_cer)} | {f'{z_h}/{z_t}':>6s} | {f'{r_h}/{r_t}':>6s} | {f'{p_h}/{p_t}':>6s} | {tam_leak:6d} | {avg_t:5.1f}"
+      )
 
 
 def main(argv: list[str] | None = None) -> int:

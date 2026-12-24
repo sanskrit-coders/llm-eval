@@ -44,6 +44,24 @@ Gemini 4 (Neon / Hydrogen / Carbon), Claude Opus & Sonnet 5.5, and Muse. The pri
 - **Never use Sonnet 5.5 on Vedic-accented scans** (`0%` svara at `#medium`/`#high`, `52%` at `#low`).
 - **Muse** matches Gemini on clean non-Vedic pages but drops all svaras and hits `429` after ~5 dense pages in a 5-hour window.
 
+## Telugu + sparse Tamil (`ఱ` / `ఴ`, *Bhagavad-Viṣayam*, 2 pp)
+
+Tested across paid Antigravity (Gemini 4 Neon, Hydrogen, Claude Opus 5.5), free-tier Google AI Studio, Google Drive OCR, OpenCode Zen, and Google Colab T4 open-weights models on `te_bv_p481.png` and `te_bv_p482.png` (*Śrīparakālayatīndra Granthamālā — Bhagavadviṣayam*, pp. 481–482: Telugu-script Śrīvaiṣṇava Maṇipravāḷam + Sanskrit with archaic Telugu `ఱ` `U+0C31`, `ఴ` `U+0C34` typeset as `ళ`/Tamil `ழ` with lower hook taking Telugu vowel signs, and curled nakāra-pollu `న్`).
+
+<div class="spreadsheet" src="../te-bv-models.toml" fullHeightWithRowsPerScreen=12> </div>
+
+- **Paid models clearly separate from free/open-weights on `ఴ` + `ఱ`:**
+  - **`Gemini 4 Neon (#medium)`** achieves the lowest overall CER (**`2.88%`**, `142.9 s/pg`) and **`100%` (`92/92`)** curled nakāra-pollu `న్` + `64/68` (`94%`) `ఱ`, though it drops ~37% of `ఴ` (`22/35`). (`Neon #high` timed out at `360 s/pg`.)
+  - **`Claude Opus 5.5 (#low)`** (`4.06%` CER, `32.5 s/pg`) gets the **highest `ఴ` (`34/35`, `97%`) and `ఱ` (`65/68`, `96%`) recall** at `4.4×` faster latency than `Neon #medium`.
+  - **`Gemini 4 Neon (#low)`** (`4.19%` raw / `3.76%` without 27 `\u200c` ZWNJs on p. 1, `46.3 s/pg`) gets `29/35` (`83%`) `ఴ` and `90/92` (`98%`) `న్`, outperforming **`Gemini 4 Hydrogen (#medium)`** (`5.51%` CER, `15/35` = `43%` `ఴ`, `73.3 s/pg`) despite `Hydrogen` leading plain Telugu (`te_pkp`, `te_champu`).
+- **Free & open-weights tier:**
+  - **`aistudio/gemini-3.7-flash`** (`9.47%` CER, `21.0 s/pg`) leads all free models on overall CER, `ఱ/ற` recall (`47/68`, `69%`), and curled nakāra-pollu (`78/92`, `85%`) with zero Tamil script leakage, though it collapses `ఴ` (`0/35`).
+  - **`aistudio/gemini-3-flash-preview`** (`10.16%` CER, `9.7 s/pg`) is the fastest ~10% free option with zero Tamil leakage, also dropping `ఴ` (`0/35`).
+  - **`aistudio/gemini-3.5-flash`** (`12.58%` CER, `30.7 s/pg`) is the only free model recovering meaningful `ఴ` (`10/35`, `29%`) alongside `42/68` `ఱ` (`62%`) without leaking Tamil characters into Telugu prose.
+  - **`Google Drive OCR` (`15.57%`) vs `datalab-to/surya-ocr-2` (`16.99%`):** `surya-ocr-2` gets slightly higher `ఱ` recall (`30/68` vs `25/68`) and clean layout blocks, explaining why it looks better than Drive on `ఱ`, but systematically emits literal Telugu digit `౯` for curled `న్` (`35/92` vs `58/92` for Drive) and collapses `ఴ` (`0/35`).
+  - **`krutrim-ai-labs/Chitrapathak-2` (`21.66%`):** dense Telugu pages (`~2,500` chars) exceed `max_new_tokens=3072` (~2,050 Telugu chars), truncating the bottom ~20% of both pages; it also drops `ఴ` (`0/35`).
+  - **`opencode/muse-ember-1.1-free` (`16.74%`, 1 p.) & `gemini-2.5-flash` (`21.04%`):** leak inline Tamil glyphs/vowels inside Telugu words (`తాழుమ్`, `వెమ్பெருమానై`) and drop most `ఱ`/`ఴ`. OpenRouter `:free` vision models (`gemma-4-31b-it:free`, `gemma-4-26b-a4b-it:free`, `particle-1:free`, `nemotron-3.5-super-vl:free`) returned upstream 429/503s; AI Studio `gemma-4-26b-a4b-it` dumped reasoning and entered a repeat loop.
+
 ## Test data — the 15 benchmark pages
 
 All 15 page PNGs, verified plain-text ground truth, runners, and raw JSONL outputs are collated in **[`sanskrit-coders/llm-eval/ocr/`](https://github.com/sanskrit-coders/llm-eval/tree/master/ocr)** (and uploaded to Kaggle dataset **`vishvasvasuki/indic-ocr-eval`**).
@@ -58,6 +76,7 @@ All 15 page PNGs, verified plain-text ground truth, runners, and raw JSONL outpu
 | `kn_hamsa_p030.png` | `haMsa-sandeshaH_kn.pdf` (Mysore Kannada edition, local) | 30 (`xi`) | `dpi=200` — Old Kannada with archaic curled nakāra-pollu (`ಮಹಾವಿದ್ವಾನ್`), `D. S. S. Gowda, B.SC.` |
 | `te_pkp_p003.png` | `pancha-kAla-prakAshaH.pdf` (1904/1911 Madras Telugu print, local) | 3 (preface) | `dpi=600` (native 1000×1425) — Tests old curled nakāra-pollu **`అథచాస్యాదర్శాన్`**, `అస్మిన్`, `(1904)` |
 | `te_champu_p042.png` | `rAmalingasharmA_te.pdf` (*Campū-Rāmāyaṇa* Telugu vyākhyāna, local) | 42 (39) | `dpi=200` — Sanskrit verses + superscript footnotes + Telugu comm. + curled `మోఘీకుర్వన్`, `పుత్రీయన్`, `-స్సన్` |
+| `te_bv_p481.png`<br>`te_bv_p482.png` | `t_part_1.pdf` (*Bhagavadviṣayam* Śrīparakālayatīndra Granthamālā, `TeBV` 2 pp) | 1, 2 (481, 482) | `dpi=200` — Telugu-script Maṇipravāḷam + Sanskrit with archaic `ఱ`, `ఴ` (Tamil `ழ`/hooked-`ళ` + Telugu mātrās), and curled `న్` |
 | `kane_v4_p058.png` | *History of Dharmaśāstra* `v4.pdf` (local) | 100 (58) | `dpi=200` — BORI stamp over Devanāgarī fn `139–141`, unprinted press type (`प्रायश्चि[त्तं]`) |
 | `kane_v5p2_p1158.png` | *History of Dharmaśāstra* `v5p2.pdf` (local) | 480 (1158) | `dpi=200` — Smudged/ink-bleed Devanāgarī footnotes `1881–1883` + IAST |
 | `kane_v2p2_p1312.png` | *History of Dharmaśāstra* `v2p2.pdf` (local) | 621 (1312) | `dpi=200` — 2-column dense index with IAST/italics (triggers Gemini copyright block) |

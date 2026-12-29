@@ -31,6 +31,7 @@ ALL7_FILES = {
 }
 ALL9_FILES = ALL7_FILES | {"kn_smk_p030.png", "kn_smk_p050.png"}
 TE_BV_FILES = {"te_bv_p481.png", "te_bv_p482.png"}
+KN_SVB_FILES = {"kn_svb_p015.png", "kn_svb_p060.png"}
 ALL15_FILES = ALL9_FILES | {
   "kn_hamsa_p030.png",
   "te_pkp_p003.png",
@@ -170,7 +171,7 @@ def score_records(records: list[dict], gt_map: dict[str, str] | None = None) -> 
       if fname.startswith("charu_"):
         ch_d += d
         ch_l += len(gt)
-      elif fname.startswith("kn_"):
+      elif fname.startswith("kn_") and fname not in KN_SVB_FILES:
         kn_d += d
         kn_l += len(gt)
       elif fname.startswith("te_") and fname not in TE_BV_FILES:
@@ -283,6 +284,42 @@ def score_records(records: list[dict], gt_map: dict[str, str] | None = None) -> 
       print(
         f"{lbl:46s} | {_fmt(bv_cer)} | {f'{z_h}/{z_t}':>6s} | {f'{r_h}/{r_t}':>6s} | {f'{p_h}/{p_t}':>6s} | {tam_leak:6d} | {avg_t:5.1f}"
       )
+
+  # Separate summary for left-margin-labelled Kannada-Sanskrit (kn_svb_p015, kn_svb_p060)
+  svb_rows = []
+  for model, fmap in by_model.items():
+    svb_files = sorted(f for f in fmap if f in KN_SVB_FILES and f in gt_map)
+    if not svb_files:
+      continue
+    tot_d = tot_l = 0
+    per_p = {}
+    svb_times = []
+    for fname in svb_files:
+      rec = fmap[fname]
+      gt = norm_text(gt_map[fname])
+      hyp_raw = re.sub(r"<\|[^|>]*\|>", " ", rec.get("text", ""))
+      hyp_raw = re.sub(r"(?m)^\s*(?:ಶ್ರೀ\s*ವಚನಭೂಷಣಂ(?:\s*[೦-೯]+)?|[೦-೯]+\s*ಶ್ರೀ\s*ವಚನಭೂಷಣಂ|[೦-೯]+)\s*$", "", hyp_raw)
+      hyp = norm_text(hyp_raw).replace("ಶ್ರೀ ವಚನಭೂಷಣಂ ೮", "").replace("ಶ್ರೀ ವಚನಭೂಷಣಂ", "").strip()
+      d = levenshtein(gt, hyp)
+      tot_d += d
+      tot_l += len(gt)
+      per_p[fname] = _cer(d, len(gt))
+      if rec.get("elapsed_s") is not None:
+        svb_times.append(float(rec["elapsed_s"]))
+    svb_cer = _cer(tot_d, tot_l) or 999.0
+    svb_rows.append((
+      svb_cer, model, len(svb_files),
+      per_p.get("kn_svb_p015.png"), per_p.get("kn_svb_p060.png"),
+      sum(svb_times) / len(svb_times) if svb_times else 0.0,
+    ))
+
+  if svb_rows:
+    print("\n=== Left-margin-labelled Kannada-Sanskrit (kn_svb_p015, kn_svb_p060) ===")
+    print(f"{'Model':46s} | {'KnSVB':>6s} | {'p015':>6s} | {'p060':>6s} | {'s/pg':>5s}")
+    print("-" * 80)
+    for svb_cer, model, n_svb, c15, c60, avg_t in sorted(svb_rows):
+      lbl = f"{model} ({n_svb}/2)" if n_svb != 2 else model
+      print(f"{lbl:46s} | {_fmt(svb_cer)} | {_fmt(c15)} | {_fmt(c60)} | {avg_t:5.1f}")
 
 
 def main(argv: list[str] | None = None) -> int:

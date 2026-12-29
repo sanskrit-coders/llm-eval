@@ -1,0 +1,42 @@
+[[data]]
+Model = "datalab-to/surya-ocr-2.5"
+Size = "0.7B"
+Hardware = "Colab 1×T4 (HF)"
+Pages = "2/2"
+"KnSVB CER" = "2.28%"
+"p015" = "2.02%"
+"p060" = "2.49%"
+"s/pg" = "147.0"
+Verdict = "#1 on left-margin-labelled Kannada-Sanskrit; keeps exact row reading order (<|Label|><|bbox|>)"
+
+[[data]]
+Model = "krutrim-ai-labs/Chitrapathak-2"
+Size = "3B"
+Hardware = "Colab 1×T4"
+Pages = "1/2"
+"KnSVB CER" = "10.69%"
+"p015" = "10.69%"
+"p060" = "-"
+"s/pg" = "99.7"
+Verdict = "Strong Kannada+Sanskrit character OCR, but scrambles left-margin labels & right-margin numbers into separate clumps"
+
+[[data]]
+Model = "Google Drive OCR (drive_ocr)"
+Size = "cloud"
+Hardware = "-"
+Pages = "2/2"
+"KnSVB CER" = "11.81%"
+"p015" = "16.15%"
+"p060" = "8.37%"
+"s/pg" = "-"
+Verdict = "Scrambles margin labels, mangles Kannada numerals, and drops Sanskrit conjuncts"
+
+[[data]]
+Model = "buddhist-nlp/mitra-sanskrit-ocr"
+Size = "0.7B"
+Hardware = "Colab 1×T4 (HF)"
+Pages = "2/2"
+"KnSVB CER" = "56.69%"
+"p015" = "2.55%"
+"p060" = "99.58%"
+Verdict = "2.55% on p015, but silently drops entire p060 to 9 chars ('ತಾತ್ಪ್ರಯಾ') without triggering repeat_loop"

@@ -62,6 +62,17 @@ Tested across paid Antigravity (Gemini 4 Neon, Hydrogen, Claude Opus 5.5), free-
   - **`krutrim-ai-labs/Chitrapathak-2` (`21.66%`):** dense Telugu pages (`~2,500` chars) exceed `max_new_tokens=3072` (~2,050 Telugu chars), truncating the bottom ~20% of both pages; it also drops `ఴ` (`0/35`).
   - **`opencode/muse-ember-1.1-free` (`16.74%`, 1 p.) & `gemini-2.5-flash` (`21.04%`):** leak inline Tamil glyphs/vowels inside Telugu words (`తాழుమ్`, `వెమ్பெருమానై`) and drop most `ఱ`/`ఴ`. OpenRouter `:free` vision models (`gemma-4-31b-it:free`, `gemma-4-26b-a4b-it:free`, `particle-1:free`, `nemotron-3.5-super-vl:free`) returned upstream 429/503s; AI Studio `gemma-4-26b-a4b-it` dumped reasoning and entered a repeat loop.
 
+## Left-margin-labelled Kannada-Sanskrit (*Śrīvacanabhūṣaṇa*, 2 pp)
+
+Tested on `kn_svb_p015.png` and `kn_svb_p060.png` (`shrIvachana-bhUShaNam_kn.pdf`, Jaggu Vakuḷabhūṣaṇa Kannada edition: Tamil *sūtras* + Sanskrit *ślokas* + Kannada *tātparya* in Kannada script, with `ಸೂತ್ರಂ -` / `ಶ್ಲೋಕಃ -` / `ತಾತ್ಪರ್ಯ -` labels in a narrow left margin and `|| N ||` numbers at the right margin).
+
+<div class="spreadsheet" src="../kn-svb-models.toml" fullHeightWithRowsPerScreen=6> </div>
+
+- **`datalab-to/surya-ocr-2.5` (`2.28%` CER, `2.02%` p15 / `2.49%` p60, `147 s/pg` Colab HF):** **Clear winner on left-margin-labelled Kannada prints** — its `<|Label|><|x0|><|y0|><|x1|><|y1|>` block output keeps every `ಸೂತ್ರಂ`/`ಶ್ಲೋಕಃ`/`ತಾತ್ಪರ್ಯ` label paired with its paragraph and numeral in exact reading order, with zero dropped pages. **Caveats:** (a) on Colab T4 (`sm_75`), `vllm` times out after 360 s starting `qwen3_5`, so set `"backend": "hf"` in `manifest.json` (`6.4 s` load); (b) `surya-ocr-2.5` often tags the top `ಸೂತ್ರಂ` line as `<|Page-Header|>`, so never filter `Page-Header` blindly on export.
+- **`krutrim-ai-labs/Chitrapathak-2` (`10.69%` on `p15`, `99.7 s/pg`):** Reads Kannada and Sanskrit prose cleanly, **but lacks bbox sorting** and clumps all left-margin labels (`ಸೂತ್ರಂ`, `ಶ್ಲೋಕಃ`, `ತಾತ್ಪರ್ಯ`) at the top and right-margin numbers (`|| ೧೧ ||`) out of position, scrambling section structure.
+- **`Google Drive OCR` (`11.81%` CER, `16.15%` p15 / `8.37%` p60):** Scrambles margin labels, mangles Kannada numerals (`|| 80 ||`, `# 92 11`), and drops Sanskrit conjuncts.
+- **`buddhist-nlp/mitra-sanskrit-ocr` (`56.69%` CER: `2.55%` p15 / `99.58%` p60):** Strong on `p15`, **but silently collapses `p60` to 9 characters (`"ತಾತ್ಪ್ರಯಾ"`)** without triggering `repeat_loop` — unsafe for unattended multi-page Kannada batches.
+
 ## Test data — the 15 benchmark pages
 
 All 15 page PNGs, verified plain-text ground truth, runners, and raw JSONL outputs are collated in **[`sanskrit-coders/llm-eval/ocr/`](https://github.com/sanskrit-coders/llm-eval/tree/master/ocr)** (and uploaded to Kaggle dataset **`vishvasvasuki/indic-ocr-eval`**).
@@ -74,6 +85,7 @@ All 15 page PNGs, verified plain-text ground truth, runners, and raw JSONL outpu
 | `sub_p082_mixed.png`, `sub_p086_trilingual.png`, `sub_p087_tamil.png`, `sub_p088_vedic.png`, `sub_p256_vrddhi.png` | archive.org [`LecturesOnPatanjalisVyakaranaMahabhashya1`](https://archive.org/details/LecturesOnPatanjalisVyakaranaMahabhashya1) → `LecturesMahabhasya.pdf` (Subrahmanya Sastri Vol. I) | 82, 86, 87, 88, 256 (9, 13, 14, 15, 183) | `dpi=220` — Mixed Eng + IAST + Deva + Tamil + svaras |
 | `kn_smk_p030.png`<br>`kn_smk_p050.png` | `rts-kn_smk_1.pdf` (Sāracandrikā Kannada edition, local) | **0-based** 30, 50 → 31, 51 | `dpi=200`, RGB — Kannada prose + Sanskrit quotes/ślokas |
 | `kn_hamsa_p030.png` | `haMsa-sandeshaH_kn.pdf` (Mysore Kannada edition, local) | 30 (`xi`) | `dpi=200` — Old Kannada with archaic curled nakāra-pollu (`ಮಹಾವಿದ್ವಾನ್`), `D. S. S. Gowda, B.SC.` |
+| `kn_svb_p015.png`<br>`kn_svb_p060.png` | `shrIvachana-bhUShaNam_kn.pdf` (Jaggu Vakuḷabhūṣaṇa Kannada edition, `KnSVB` 2 pp) | 15, 60 (8, 53) | `dpi=150` — Left-margin-labelled (`ಸೂತ್ರಂ`/`ಶ್ಲೋಕಃ`/`ತಾತ್ಪರ್ಯ`) Kannada-script Tamil sūtras + Sanskrit ślokas + Kannada tātparya |
 | `te_pkp_p003.png` | `pancha-kAla-prakAshaH.pdf` (1904/1911 Madras Telugu print, local) | 3 (preface) | `dpi=600` (native 1000×1425) — Tests old curled nakāra-pollu **`అథచాస్యాదర్శాన్`**, `అస్మిన్`, `(1904)` |
 | `te_champu_p042.png` | `rAmalingasharmA_te.pdf` (*Campū-Rāmāyaṇa* Telugu vyākhyāna, local) | 42 (39) | `dpi=200` — Sanskrit verses + superscript footnotes + Telugu comm. + curled `మోఘీకుర్వన్`, `పుత్రీయన్`, `-స్సన్` |
 | `te_bv_p481.png`<br>`te_bv_p482.png` | `t_part_1.pdf` (*Bhagavadviṣayam* Śrīparakālayatīndra Granthamālā, `TeBV` 2 pp) | 1, 2 (481, 482) | `dpi=200` — Telugu-script Maṇipravāḷam + Sanskrit with archaic `ఱ`, `ఴ` (Tamil `ழ`/hooked-`ళ` + Telugu mātrās), and curled `న్` |
